@@ -45,7 +45,7 @@ run_lingua() {
 # ==============================================================================
 
 echo "================ 开始执行流水线 ================"
-run_lingua python z10_live/1.0.6.prediction_review.py
+run_lingua python z10_live/1.0.6.export_reviews.py
 
 #run_lingua python z10_live/1.0.1.create_features.py --method basic 
 #run_uv python z10_live/1.0.1.create_features.py --method aggregation 
