@@ -3,7 +3,7 @@
 从项目根目录运行：python z10_live/1.0.7.generate_reviews.py --limit 1
 不重新计算收益；已有复盘跳过，单条失败不影响其他文件，重跑可继续。
 """
-import argparse
+import argparse,pdb
 import asyncio
 from datetime import date
 import json
@@ -103,6 +103,7 @@ def save_review(filename, original_bytes, snapshot, output):
 async def reviews(base_dirs,
               concurrency=4, limit=None):
     """返回 processed/skipped/failed 计数和错误列表；成功结果逐条写回。"""
+    pdb.set_trace()
     directory = Path(base_dirs)
     if not directory.is_dir():
         raise NotADirectoryError(f'导出目录不存在或不是目录: {directory}')
@@ -122,9 +123,13 @@ async def reviews(base_dirs,
             snapshot = json.loads(original)
             if not isinstance(snapshot, dict):
                 raise ValueError('JSON 顶层必须为对象')
-            if has_review(snapshot) or not is_settled(snapshot):
+            if has_review(snapshot):
                 summary['skipped'] += 1
-                print(f'[跳过] {filename.name}: 已有复盘或收益尚未有效结算')
+                print(f'[跳过] {filename.name}: 已有复盘内容')
+                continue
+            if  not is_settled(snapshot):
+                summary['skipped'] += 1
+                print(f'[跳过] {filename.name}: 收益尚未有效结算')
                 continue
             params = build_export_params(snapshot)
             pending.append((filename, original, snapshot, params))
@@ -134,11 +139,11 @@ async def reviews(base_dirs,
             break
     if not pending:
         return summary
-
+    pdb.set_trace()
     # 无待处理记录时不加载 SDK、不连接 MongoDB，也不创建模型客户端。
     from features.text.mode import CaseMemoryReviewResult
     from lib.inkits.utils import get_fewshot_template2
-
+    
     agent, thoughts, thoughts_name = await create_train_agent()
     prompt = thoughts[thoughts_name]['cot'] + (
         '\n\n本次复盘仅使用提供的证据。实际方向、预测胜负和置信度评价以输入的冻结标签为准，'
@@ -167,13 +172,11 @@ async def reviews(base_dirs,
             print(f'[完成] {filename.name}')
         except Exception as exc:
             failed(filename, exc)
-
     await asyncio.gather(*(process(*item) for item in pending))
     return summary
 
 
 if __name__ == '__main__':
     base_dirs = 'records/reviews/export'
-    limit = None
-    args = parser.parse_args()
-    result = asyncio.run(reviews(args.base_dirs, concurrency=2, limit=limit))
+    limit = 2
+    result = asyncio.run(reviews(base_dirs, concurrency=2, limit=limit))
