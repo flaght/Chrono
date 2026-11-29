@@ -178,5 +178,5 @@ async def reviews(base_dirs,
 
 if __name__ == '__main__':
     base_dirs = 'records/reviews/export'
-    limit = 2
+    limit = 10
     result = asyncio.run(reviews(base_dirs, concurrency=2, limit=limit))
