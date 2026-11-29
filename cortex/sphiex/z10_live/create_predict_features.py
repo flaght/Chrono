@@ -46,6 +46,7 @@ def create_features(begin_date, end_date, code='000852'):
     mean_reversion_data = create_mean_reversion(begin_date=begin_date1,
                                                 end_date=end_date1,
                                                 code=code)
+    
     total_data = smart_money_data.reset_index().merge(
         sentiment_shock_data.reset_index(),
         on=['trade_date']).merge(mean_reversion_data.reset_index()).merge(

@@ -1,4 +1,4 @@
-import os, pdb
+import os, pdb, pytz
 from datetime import datetime
 import pandas as pd
 from pathlib import Path
@@ -22,6 +22,7 @@ def process_predict_data(begin_date, end_date):
     base_dir = os.path.join(base_path, "live", "temp", end_date, "basic")
     predict_data = pd.read_feather(
         os.path.join(base_dir, "predict_data.feather"))
+    
     factor_names = [
         f for f in predict_data.columns
         if f not in ['trade_date', 'code', 'nxt1_ret_1h']
@@ -64,13 +65,13 @@ def process_textuals(begin_date, end_date, premarket=True):
 
 if __name__ == '__main__':
     from ultron.tradingday import *
-    begin_date = advanceDateByCalendar('china.sse', datetime.now(),
+    begin_date = advanceDateByCalendar('china.sse', datetime.now(pytz.timezone('Asia/Shanghai')),
                                        '-1b').strftime('%Y-%m-%d')
     end_date = begin_date
 
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                          BizDayConventions.Preceding)
-
+    pdb.set_trace()
     for date in dates:
         print(date)
         begin_date = end_date = date.strftime('%Y-%m-%d')

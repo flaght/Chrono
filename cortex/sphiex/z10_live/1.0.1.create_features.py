@@ -1,4 +1,4 @@
-import pdb, os, asyncio, datetime
+import pdb, os, asyncio, datetime, pytz
 import argparse
 import pandas as pd
 from pathlib import Path
@@ -13,7 +13,7 @@ def create_base_features(begin_date, end_date, code='000852'):
     from create_event_features import create_features as create_event_features
     from create_regime_features import create_features as create_regime_features
     from create_predict_features import create_features as create_predict_features
-    pdb.set_trace()
+
     predict_data = create_predict_features(begin_date=begin_date,
                                            end_date=end_date,
                                            code=code)
@@ -26,7 +26,7 @@ def create_base_features(begin_date, end_date, code='000852'):
 
     base_dir = os.path.join("records", "live", "temp", end_date, "basic")
     os.makedirs(base_dir, exist_ok=True)
-
+    pdb.set_trace()
     predict_data.to_feather(os.path.join(base_dir, "predict_data.feather"))
     regime_data.to_feather(os.path.join(base_dir, "regime_data.feather"))
     evnet_data.to_feather(os.path.join(base_dir, "event_data.feather"))
@@ -102,7 +102,7 @@ if __name__ == '__main__':
     parser.add_argument("--method",
                         choices=["basic", "aggregation"],
                         default="aggregation")
-    
+
     args = parser.parse_args()
     #for date in ['2026-09-21','2026-09-22','2026-09-23','2026-09-24','2026-09-25','2026-09-28','2026-09-29']:
     #date = '2026-10-09'
@@ -110,20 +110,19 @@ if __name__ == '__main__':
     #                                              datetime.datetime.now(),
     #                                              '-1b').strftime('%Y-%m-%d')
 
-    
     if args.method == 'aggregation':
         from lib.calendars.api import *
-        begin_date = advanceDateByCalendar('china.sse',
-                                       datetime.datetime.now(),
-                                       '-1b').strftime('%Y-%m-%d')
+        begin_date = advanceDateByCalendar(
+            'china.sse', datetime.datetime.now(pytz.timezone('Asia/Shanghai')),
+            '-1b').strftime('%Y-%m-%d')
         end_date = begin_date
         dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                              BizDayConventions.Preceding)
     else:
         from ultron.tradingday import *
-        begin_date = advanceDateByCalendar('china.sse',
-                                       datetime.datetime.now(),
-                                       '-1b').strftime('%Y-%m-%d')
+        begin_date = advanceDateByCalendar(
+            'china.sse', datetime.datetime.now(pytz.timezone('Asia/Shanghai')),
+            '-1b').strftime('%Y-%m-%d')
         end_date = begin_date
         dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                              BizDayConventions.Preceding)

@@ -15,59 +15,95 @@ class SmartMoney(object):
     """
 
     def __init__(self, code, engine=None):
-        self.kd_engine = DBAPI.FetchEngine.create_engine('kd') if engine is None else engine
+        self.kd_engine = DBAPI.FetchEngine.create_engine(
+            'kd') if engine is None else engine
         self.cusomize_api = DDBAPI.cusomize_api()
         self.code = code
+
+    def fetch_main_symbol(self, begin_date, end_date, code):
+        """获取期货主力合约"""
+        name = 'contract_term'
+        names = DBAPI.CustomizeFactory(self.kd_engine).name(name=name)
+        clause_list = [
+            names.trade_date >= begin_date,
+            names.trade_date <= end_date,
+            names.code == code,
+        ]
+        basic_data = DBAPI.CustomizeFactory(self.kd_engine).custom(
+            name=name,
+            clause_list=clause_list,
+            columns=['trade_date', 'code', 'main'])
+        if basic_data.empty:
+            return pd.DataFrame(columns=['trade_date', 'code', 'symbol'])
+        basic_data.rename(columns={'main': 'symbol'}, inplace=True)
+        return basic_data
 
     def fetch_index_components(self, begin_date, end_date):
         """获取指数成分股"""
         clause_list1 = ddb_tools.to_format('indexCode', 'in', [self.code])
-        clause_list2 = ddb_tools.to_format('date', '<=', ddb_tools.convert_date(end_date.replace('-', '.')))
-        clause_list3 = ddb_tools.to_format('date', '>=', ddb_tools.convert_date(begin_date.replace('-', '.')))
-        
+        clause_list2 = ddb_tools.to_format(
+            'date', '<=', ddb_tools.convert_date(end_date.replace('-', '.')))
+        clause_list3 = ddb_tools.to_format(
+            'date', '>=', ddb_tools.convert_date(begin_date.replace('-', '.')))
+
         results = self.cusomize_api.custom(
             table='index_components',
             columns=['date', 'Code'],
             clause_list=[clause_list1, clause_list2, clause_list3],
             format_data=1,
-            db_path='tl_daily'
-        )
-        results.rename(columns={'date': 'trade_date', 'Code': 'code'}, inplace=True)
+            db_path='tl_daily')
+        results.rename(columns={
+            'date': 'trade_date',
+            'Code': 'code'
+        },
+                       inplace=True)
         return results
 
     def fetch_moneyflow(self, begin_date, end_date, codes):
         """获取成分股日度大单与超大单资金流向 (market_moneyflow)"""
-        clause_list1 = ddb_tools.to_format('date', '<=', ddb_tools.convert_date(end_date.replace('-', '.')))
-        clause_list2 = ddb_tools.to_format('date', '>=', ddb_tools.convert_date(begin_date.replace('-', '.')))
+        clause_list1 = ddb_tools.to_format(
+            'date', '<=', ddb_tools.convert_date(end_date.replace('-', '.')))
+        clause_list2 = ddb_tools.to_format(
+            'date', '>=', ddb_tools.convert_date(begin_date.replace('-', '.')))
         clause_list3 = ddb_tools.to_format('Code', 'in', codes)
-        
+
         results = self.cusomize_api.custom(
             table='market_moneyflow',
             columns=['date', 'Code', 'mainFlow', 'turnoverValue'],
             clause_list=[clause_list1, clause_list2, clause_list3],
             format_data=1,
-            db_path='tl_daily'
-        )
-        results.rename(columns={'date': 'trade_date', 'Code': 'code'}, inplace=True)
+            db_path='tl_daily')
+        results.rename(columns={
+            'date': 'trade_date',
+            'Code': 'code'
+        },
+                       inplace=True)
         return results
 
-    def fetch_futures_daily(self, begin_date, end_date, fut_code):
+    def fetch_futures_daily(self, begin_date, end_date, main_data, fut_code):
         """获取期货日线行情持仓数据 (持仓量变化作为主力持仓异动代理)"""
         name = 'market_fut'
         names = DBAPI.CustomizeFactory(self.kd_engine).name(name=name)
         clause_list = [
-            names.trade_date >= begin_date,
-            names.trade_date <= end_date,
-            names.contractObject == fut_code
+            names.trade_date >= begin_date, names.trade_date <= end_date,
+            names.contractObject == fut_code,
+            names.code.in_(main_data['symbol'].unique().tolist())
         ]
         daily_market = DBAPI.CustomizeFactory(self.kd_engine).custom(
-            name=name, clause_list=clause_list, columns=['trade_date', 'code', 'openInt', 'turnoverVol'])
+            name=name,
+            clause_list=clause_list,
+            columns=['trade_date', 'code', 'openInt', 'turnoverVol'])
         if daily_market.empty:
             return pd.DataFrame()
-            
-        daily_market.rename(columns={'openInt': 'openint', 'turnoverVol': 'volume'}, inplace=True)
+
+        daily_market.rename(columns={
+            'openInt': 'openint',
+            'turnoverVol': 'volume'
+        },
+                            inplace=True)
         # 聚合该品种所有合约的总持仓
-        agg_fut = daily_market.groupby('trade_date')[['openint', 'volume']].sum().reset_index()
+        agg_fut = daily_market.groupby('trade_date')[['openint', 'volume'
+                                                      ]].sum().reset_index()
         return agg_fut
 
     def _create_smart_money_flow(self, comp_wide_flow):
@@ -77,26 +113,29 @@ class SmartMoney(object):
         """
         if comp_wide_flow.empty or 'mainFlow' not in comp_wide_flow:
             return pd.DataFrame()
-            
+
         main_flow_wide = comp_wide_flow['mainFlow']
         turnover_wide = comp_wide_flow['turnoverValue']
-        
+
         # 宽表跨股票横截面求和 (axis=1)
         daily_main_flow = main_flow_wide.sum(axis=1)
         daily_turnover = turnover_wide.sum(axis=1)
-        
+
         # 主力净流入占成交额比例
         main_flow_ratio = daily_main_flow / (daily_turnover + 1e-9)
-        
+
         # 5日主力净流入累积
         main_flow_5d = main_flow_ratio.rolling(5, min_periods=2).sum()
-        
+
         # 二阶导（加速度）：5日动量的一阶差分
         main_flow_acc = main_flow_5d.diff(3)
-        
+
         return pd.concat([main_flow_ratio, main_flow_5d, main_flow_acc],
                          axis=1,
-                         keys=['main_flow_ratio', 'main_flow_5d_cum', 'main_flow_acceleration'])
+                         keys=[
+                             'main_flow_ratio', 'main_flow_5d_cum',
+                             'main_flow_acceleration'
+                         ])
 
     def _create_smart_position_change(self, fut_data):
         """
@@ -105,11 +144,10 @@ class SmartMoney(object):
         """
         if fut_data.empty:
             return pd.DataFrame()
-            
         fut_df = fut_data.set_index('trade_date')
         oi_change_3 = fut_df['openint'].pct_change(3)
         oi_vol_ratio = fut_df['openint'] / (fut_df['volume'] + 1e-9)
-        
+
         return pd.concat([oi_change_3, oi_vol_ratio],
                          axis=1,
                          keys=['oi_change_3d', 'oi_volume_ratio'])
@@ -119,15 +157,28 @@ class SmartMoney(object):
         if not comp_df.empty:
             codes = comp_df['code'].unique().tolist()
             flow_df = self.fetch_moneyflow(begin_date, end_date, codes)
-            valid_flow = pd.merge(comp_df, flow_df, on=['trade_date', 'code'], how='inner')
+            valid_flow = pd.merge(comp_df,
+                                  flow_df,
+                                  on=['trade_date', 'code'],
+                                  how='inner')
             # 宽表化: trade_date 为 Index, code 为 Columns
-            comp_wide_flow = valid_flow.set_index(['trade_date', 'code']).unstack()
+            comp_wide_flow = valid_flow.set_index(['trade_date',
+                                                   'code']).unstack()
         else:
             comp_wide_flow = pd.DataFrame()
-            
-        fut_code = S2F_MAPPING.get(self.code, '')
-        fut_df = self.fetch_futures_daily(begin_date, end_date, fut_code) if fut_code else pd.DataFrame()
 
+        fut_code = S2F_MAPPING.get(self.code, '')
+
+        main_data = self.fetch_main_symbol(begin_date=begin_date,
+                                           end_date=end_date,
+                                           code=fut_code)
+
+        fut_df = self.fetch_futures_daily(
+            begin_date=begin_date,
+            end_date=end_date,
+            main_data=main_data,
+            fut_code=fut_code) if fut_code else pd.DataFrame()
+        
         smart_flow_data = self._create_smart_money_flow(comp_wide_flow)
         position_data = self._create_smart_position_change(fut_df)
 

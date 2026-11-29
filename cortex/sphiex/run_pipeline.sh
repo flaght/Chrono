@@ -45,10 +45,12 @@ run_lingua() {
 # ==============================================================================
 
 echo "================ 开始执行流水线 ================"
-#run_lingua python z10_live/1.0.1.create_features.py --method basic 
-#run_uv python z10_live/1.0.1.create_features.py --method aggregation 
-#run_lingua python z10_live/1.0.2.process_data.py
+run_lingua python z10_live/1.0.1.create_features.py --method basic 
+run_uv python z10_live/1.0.1.create_features.py --method aggregation 
+run_lingua python z10_live/1.0.2.process_data.py
 run_uv python z10_live/1.0.3.empirical_prediction.py
+run_lingua python z10_live/1.0.5.import_prediction.py
+#run_lingua python z10_live/test.py
 
 # run_lingua python z02_processing/1.0.4.process_data.py
 # run_uv python z01_features/1.0.2.create_event_feature.py

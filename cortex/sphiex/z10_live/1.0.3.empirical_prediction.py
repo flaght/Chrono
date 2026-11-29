@@ -1,4 +1,4 @@
-import asyncio, os, pdb, json
+import asyncio, os, pdb, json, pytz
 from datetime import datetime
 import pandas as pd
 from pathlib import Path
@@ -22,6 +22,7 @@ FEATURE_TYPE_MAP = {
     "industry_trend": "行业趋势",
     "market_sentiment": "市场情绪"
 }
+
 
 def format_textual_events_timeline(events_data,
                                    current_trade_date=None) -> str:
@@ -84,15 +85,10 @@ async def generate_with_semaphore(agent_instance,
             output = result.model_dump()
             output['name'] = agent_instance.name
             output['trade_time'] = trade_time
-            return {
-                "output": output,
-                "status": 0,
-                "input": params_dict
-            }
+            return {"output": output, "status": 0, "input": params_dict}
         except Exception as e:
             print(f"❌ [{agent_instance.name}] 生成期间发生错误: {e}")
             return {"output": "", "status": -1}
-        
 
 
 def save_prediction_snapshot(trade_date, ticker, name, holding_period,
@@ -170,6 +166,7 @@ def load_data(begin_date, end_date, lookback, period):
     textuals_data = pd.concat(chunks['textuals_data.feather'], axis=0)
     return predict_data, regime_data, textuals_data
 
+
 async def create_predict_agent():
     llm_name = 'glm_4001'  #'deepseek_4001'  ## 指定大模型 包括地址 参数 都存储在对应字典
     vector_name = 'embedding_10002'  ##  指定嵌入模型  包括地址 参数 都存储在对应字典
@@ -189,6 +186,7 @@ async def create_predict_agent():
 
 
 async def run(begin_date, end_date, period, lookback):
+
     async def run_task(tasks):
         batch_results = await asyncio.gather(*tasks)
         for result in batch_results:
@@ -200,14 +198,14 @@ async def run(begin_date, end_date, period, lookback):
                                      prediction_output=result['output'],
                                      forward_return=None,
                                      save_path=save_path)
-            
+
     ticker = "000852"
     name = '中证1000指数 (000852.SH / IM)'
     holding_period = "T+1开盘 ~ T+{}开盘".format(period + 1)
     semaphore = asyncio.Semaphore(2)
     tasks = []
     method = 'train1'
-    
+
     storage_path = os.path.join(base_path, "brain", method, str(period))
     save_path = os.path.join(base_path, "live", "temp", end_date, "predict")
     #os.makedirs(storage_path, exist_ok=True)
@@ -217,7 +215,7 @@ async def run(begin_date, end_date, period, lookback):
         end_date=end_date,
         lookback=lookback + 1,
         period=period)
-    
+
     predict_agent, predict_thoughts, predict_thoughts_name = await create_predict_agent(
     )
     p_cols = [
@@ -228,7 +226,7 @@ async def run(begin_date, end_date, period, lookback):
     ]
     p_dim = len(p_cols) * (lookback + 1)
     r_dim = len(r_cols) * (lookback + 1)
-    
+
     coordinator = MARLMemoryCoordinator(name="ashare_{0}".format(ticker),
                                         storage_path=storage_path,
                                         vector_provider='fassis',
@@ -241,11 +239,11 @@ async def run(begin_date, end_date, period, lookback):
     dates = [d.strftime('%Y-%m-%d') for d in dates]
     dates.sort()
     dates = dates
-    
+
     for index, date in enumerate(dates):
         if index < lookback:
             continue
-        
+
         pdb.set_trace()
         end_date = date
         start_date = dates[index - lookback]
@@ -272,11 +270,11 @@ async def run(begin_date, end_date, period, lookback):
             predict_matrix=p_martix,
             textual_events=textual_events,
             active_predictive_whitelist={})
-        
+
         predictive_str = PromptDataBuilder.build_predictive_signals(pdata)
         regime_str = PromptDataBuilder.build_regime_features(rdata)
         textual_str = PromptDataBuilder.build_textual_events(tdata)
-        
+
         json_structure = get_fewshot_template2(TraderPredictionResult)
         params = {
             "ticker": ticker,
@@ -309,19 +307,23 @@ async def run(begin_date, end_date, period, lookback):
     if len(tasks) > 0:
         await run_task(tasks)
 
+
 if __name__ == '__main__':
-    
+
     lookback = 3
     from lib.calendars.api import *
-    begin_date = advanceDateByCalendar('china.sse',
-                                       datetime.now(),
-                                       '-1b').strftime('%Y-%m-%d')
+    begin_date = advanceDateByCalendar(
+        'china.sse', datetime.now(pytz.timezone('Asia/Shanghai')),
+        '-1b').strftime('%Y-%m-%d')
     end_date = begin_date
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
-                             BizDayConventions.Preceding)
+                         BizDayConventions.Preceding)
     for date in dates:
         print(date)
-        begin_date = advanceDateByCalendar('china.sse', date, '-{0}b'.format(lookback+1)).strftime('%Y-%m-%d')
+        begin_date = advanceDateByCalendar(
+            'china.sse', date,
+            '-{0}b'.format(lookback + 1)).strftime('%Y-%m-%d')
         end_date = date.strftime('%Y-%m-%d')
         asyncio.run(
-            run(begin_date=begin_date, end_date=end_date, period=3, lookback=3))
+            run(begin_date=begin_date, end_date=end_date, period=3,
+                lookback=3))
