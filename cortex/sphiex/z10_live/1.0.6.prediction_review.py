@@ -1,4 +1,4 @@
-import json
+import json,pdb
 from pathlib import Path
 
 
@@ -32,6 +32,7 @@ def load_train_predict(base_dirs):
     """
     return _load_predict(base_dirs, "*.json")
 
+
 def load_live_predict(base_dirs):
     """加载实盘根目录（如 records/live/temp）下 日期/predict/*.json。
 
@@ -42,4 +43,5 @@ def load_live_predict(base_dirs):
 
 
 if __name__ == '__main__':
-    pass
+    train_snapshots = load_train_predict(base_dirs="records/outofsam/train1/3")
+    live_snapshots = load_live_predict(base_dirs="records/live/temp")
