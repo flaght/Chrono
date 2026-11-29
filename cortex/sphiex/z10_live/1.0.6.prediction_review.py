@@ -2,11 +2,8 @@ import json
 import pdb
 from datetime import date, datetime, time
 from pathlib import Path
-from zoneinfo import ZoneInfo
-
-
-SETTLEMENT_VERSION = "open_t1_t4_log_v1"
-SHANGHAI = ZoneInfo("Asia/Shanghai")
+from alphacopilot.calendars.api import advanceDateByCalendar
+from lib.rets001 import fetch_spot_daily, create_chg, create_yields
 
 
 def _load_predict(base_dirs, pattern):
@@ -31,6 +28,17 @@ def _load_predict(base_dirs, pattern):
     return snapshots
 
 
+def load_data(begin_date, end_date, code, max_window):
+    start_date = advanceDateByCalendar('china.sse', begin_date, '-4b')
+    end_date1 = advanceDateByCalendar('china.sse', end_date,
+                                      '{0}b'.format(max_window))
+    pdb.set_trace()
+    market_data = fetch_spot_daily(begin_date=start_date.strftime('%Y-%m-%d'),
+                                   end_date=end_date1.strftime('%Y-%m-%d'),
+                                   code=code)
+    return market_data.sort_values(by=['trade_date'])
+
+
 def load_train_predict(base_dirs):
     """加载样本外目录（如 records/outofsam/train1/3）下的 *.json。
 
@@ -49,13 +57,25 @@ def load_live_predict(base_dirs):
     return _load_predict(base_dirs, "????-??-??/predict/*.json")
 
 
-
-def settlement(snapshot):
+def settlement(snapshots, horizon=3):
+    max_date = '1990-01-01'
+    min_date = '2990-01-01'
+    for snapshot in snapshots:
+        max_date = max(max_date, snapshot['trade_date'])
+        min_date = min(min_date, snapshot['trade_date'])
+    market_data = load_data(begin_date=min_date,
+                            end_date=max_date,
+                            code='000852',
+                            max_window=10)
     pdb.set_trace()
-    print('-->')
-
+    chg_data = create_chg(market_data=market_data, name='close')
+    return_data = create_yields(data=chg_data.copy(), horizon=horizon)
+    return_data = return_data[(return_data['trade_date'] >= min_date)
+                              & (return_data['trade_date'] <= max_date)]
+    return return_data
 
 
 if __name__ == '__main__':
     train_snapshots = load_train_predict(base_dirs="records/outofsam/train1/3")
     live_snapshots = load_live_predict(base_dirs="records/live/temp")
+    settlement(snapshots=train_snapshots)
