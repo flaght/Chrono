@@ -32,7 +32,6 @@ def load_data(begin_date, end_date, code, max_window):
     start_date = advanceDateByCalendar('china.sse', begin_date, '-4b')
     end_date1 = advanceDateByCalendar('china.sse', end_date,
                                       '{0}b'.format(max_window))
-    pdb.set_trace()
     market_data = fetch_spot_daily(begin_date=start_date.strftime('%Y-%m-%d'),
                                    end_date=end_date1.strftime('%Y-%m-%d'),
                                    code=code)
@@ -55,9 +54,9 @@ def load_live_predict(base_dirs):
     原始对象列表，保留嵌套字段；无预测文件的日期自动跳过，空目录返回 []。
     """
     return _load_predict(base_dirs, "????-??-??/predict/*.json")
+    
 
-
-def settlement(snapshots, horizon=3):
+def create_returns(snapshots, horizon=3):
     max_date = '1990-01-01'
     min_date = '2990-01-01'
     for snapshot in snapshots:
@@ -67,13 +66,19 @@ def settlement(snapshots, horizon=3):
                             end_date=max_date,
                             code='000852',
                             max_window=10)
-    pdb.set_trace()
+    
     chg_data = create_chg(market_data=market_data, name='close')
     return_data = create_yields(data=chg_data.copy(), horizon=horizon)
+    return_data = return_data.reset_index()
     return_data = return_data[(return_data['trade_date'] >= min_date)
                               & (return_data['trade_date'] <= max_date)]
+
     return return_data
 
+def settlement(snapshots):
+    returns_data = create_returns(snapshots=snapshots)
+    pdb.set_trace()
+    print()
 
 if __name__ == '__main__':
     train_snapshots = load_train_predict(base_dirs="records/outofsam/train1/3")
