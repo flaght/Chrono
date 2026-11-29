@@ -1,0 +1,47 @@
+// Grafana Query A: T+1 open -> T+4 open, THREE trading-day intervals.
+// Keep simple period returns; the ECharts panel sums settled returns arithmetically.
+timeRange = $__timeFilter
+beginDate = date(timeRange[0])
+endDate = date(timeRange[1])
+priceEnd = temporalAdd(endDate, 4, "SSE")
+
+signals = select
+    date, Code, sample_id, direction, confidence,
+    dominant_regime, invalid_conditions_text, raw_json,
+    temporalAdd(date, 1, "SSE") as entry_date,
+    temporalAdd(date, 4, "SSE") as exit_date
+from loadTable("dfs://metrics_daily", "sphiex_main")
+where Code = `000852,
+      timestamp(date) between timeRange
+
+prices = select date, Code, openIndex
+from loadTable("dfs://tl_daily", "index_market")
+where Code = `000852,
+      date between beginDate:priceEnd,
+      date <= today()
+
+entryPrices = select Code, date as entry_date, openIndex as entry_price from prices
+exitPrices = select Code, date as exit_date, openIndex as exit_price from prices
+joined = lj(signals, entryPrices, `Code`entry_date)
+joined = lj(joined, exitPrices, `Code`exit_date)
+
+returns = select *,
+    iif(entry_price > 0 && exit_price > 0,
+        exit_price / entry_price - 1, double(NULL)) as forward_return
+from joined
+
+select
+    timestamp(date) as time,
+    string(date) as trade_date,
+    sample_id, direction, confidence,
+    forward_return,
+    iif(direction == "UP", 1.0,
+        iif(direction == "DOWN", -1.0, 0.0)) * confidence as signal_confidence,
+    iif(direction == "UP", forward_return,
+        iif(direction == "DOWN", -forward_return,
+            iif(direction == "FLAT", forward_return * 0, double(NULL)))) as signal_return,
+    string(entry_date) as entry_date, string(exit_date) as exit_date,
+    entry_price, exit_price,
+    dominant_regime, invalid_conditions_text, raw_json
+from returns
+order by time

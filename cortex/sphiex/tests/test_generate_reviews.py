@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 script = runpy.run_path(str(ROOT / 'z10_live/1.0.7.generate_reviews.py'))
-run = script['run']
+run = script['reviews']
 params_for = script['build_export_params']
 
 
@@ -90,7 +90,8 @@ class ReviewerTests(unittest.TestCase):
         agent = agent or FakeAgent()
         creator = AsyncMock(return_value=(agent, {'reviewer': {'cot': '已有复盘提示词'}},
                                          'reviewer'))
-        with patch.dict(run.__globals__, create_train_agent=creator), redirect_stdout(io.StringIO()):
+        with patch.dict(run.__globals__, create_train_agent=creator), \
+                patch('pdb.set_trace'), redirect_stdout(io.StringIO()):
             result = asyncio.run(run(self.folder, **options))
         return result, agent, creator
 
@@ -213,6 +214,61 @@ class ReviewerTests(unittest.TestCase):
         summary, _, _ = self.execute(FakeAgent(change_file))
         self.assertEqual(summary['failed'], 1)
         self.assertEqual(json.loads(filename.read_text()), changed)
+
+    def test_date_range_includes_both_boundaries_and_uses_trade_date(self):
+        for index, day in enumerate(['2026-06-03', '2026-06-04', '2026-06-05',
+                                     '2026-06-06', '2026-06-07']):
+            snapshot = prediction()
+            snapshot['trade_date'] = day
+            self.save(f'unrelated_name_{index}.json', snapshot)
+        summary, agent, _ = self.execute(begin_date='2026-06-04', end_date='2026-06-06')
+        self.assertEqual((summary['processed'], summary['skipped']), (3, 2))
+        self.assertEqual([p['case_id'] for p in agent.calls], [
+            f'CASE-000852-2026-06-0{n}' for n in [4, 5, 6]])
+
+    def test_single_day_and_limit_apply_after_date_and_review_filters(self):
+        before = prediction()
+        before['trade_date'] = '2026-06-03'
+        outside = self.save('a.json', before)
+        reviewed = prediction()
+        reviewed['reviewer_result'] = {'existing': True}
+        existing = self.save('b.json', reviewed)
+        self.save('c.json')
+        untouched = self.save('d.json')
+        original_bytes = [p.read_bytes() for p in [outside, existing, untouched]]
+        summary, agent, _ = self.execute(begin_date='2026-06-04', end_date='2026-06-04',
+                                       limit=1)
+        self.assertEqual((summary['processed'], summary['skipped']), (1, 2))
+        self.assertEqual(len(agent.calls), 1)
+        self.assertEqual([p.read_bytes() for p in [outside, existing, untouched]], original_bytes)
+
+    def test_one_sided_date_bounds(self):
+        self.save('one.json')
+        summary, _, creator = self.execute(begin_date='2026-06-05')
+        self.assertEqual(summary['skipped'], 1)
+        creator.assert_not_awaited()
+        summary, _, creator = self.execute(end_date='2026-06-03')
+        self.assertEqual(summary['skipped'], 1)
+        creator.assert_not_awaited()
+        summary, _, _ = self.execute(end_date='2026-06-04')
+        self.assertEqual(summary['processed'], 1)
+
+    def test_bad_date_arguments_fail_before_processing(self):
+        filename = self.save('one.json')
+        original = filename.read_bytes()
+        for options in [dict(begin_date='2026-06-05', end_date='2026-06-04'),
+                        dict(begin_date='2026-02-30'), dict(end_date='20260604')]:
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.execute(**options)
+        self.assertEqual(filename.read_bytes(), original)
+
+    def test_no_matching_date_never_creates_agent(self):
+        filename = self.save('one.json')
+        original = filename.read_bytes()
+        summary, _, creator = self.execute(begin_date='2026-10-08', end_date='2026-10-09')
+        self.assertEqual((summary['processed'], summary['skipped']), (0, 1))
+        creator.assert_not_awaited()
+        self.assertEqual(filename.read_bytes(), original)
 
 
 if __name__ == '__main__':

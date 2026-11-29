@@ -1,6 +1,7 @@
 """读取已结算的导出预测，复用 Reviewer 流程并原地填充 reviewer_result。
 
-从项目根目录运行：python z10_live/1.0.7.generate_reviews.py --limit 1
+从项目根目录运行：python z10_live/1.0.7.generate_reviews.py
+可通过 --begin-date/--end-date 指定 trade_date 的闭区间。
 不重新计算收益；已有复盘跳过，单条失败不影响其他文件，重跑可继续。
 """
 import argparse,pdb
@@ -101,8 +102,29 @@ def save_review(filename, original_bytes, snapshot, output):
 
 
 async def reviews(base_dirs,
-              concurrency=4, limit=None):
-    """返回 processed/skipped/failed 计数和错误列表；成功结果逐条写回。"""
+              concurrency=4, limit=None, begin_date=None, end_date=None):
+    """按 trade_date 筛选并复盘，返回计数和错误列表；成功结果逐条写回。
+
+    begin_date/end_date 为 YYYY-MM-DD，包含首尾日期；None 表示不限该侧。
+    两者相同即仅处理当天。limit 只计入区间内、未复盘且已结算的记录。
+    """
+    def parse_date(value, name):
+        if value is None:
+            return None
+        try:
+            parsed = date.fromisoformat(value)
+            if parsed.isoformat() != value:
+                raise ValueError
+            return parsed
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f'{name} 必须为 YYYY-MM-DD 格式的有效日期') from exc
+
+    begin = parse_date(begin_date, 'begin_date')
+    end = parse_date(end_date, 'end_date')
+    if begin is not None and end is not None and begin > end:
+        raise ValueError('begin_date 不能晚于 end_date')
+    if concurrency < 1 or (limit is not None and limit < 1):
+        raise ValueError('concurrency 和 limit 必须为正整数')
     pdb.set_trace()
     directory = Path(base_dirs)
     if not directory.is_dir():
@@ -123,6 +145,15 @@ async def reviews(base_dirs,
             snapshot = json.loads(original)
             if not isinstance(snapshot, dict):
                 raise ValueError('JSON 顶层必须为对象')
+            if begin is not None or end is not None:
+                trade_day = parse_date(snapshot['trade_date'], 'trade_date')
+                if trade_day is None:
+                    raise ValueError('trade_date 不能为空')
+                if ((begin is not None and trade_day < begin)
+                        or (end is not None and trade_day > end)):
+                    summary['skipped'] += 1
+                    print(f"[跳过] {filename.name}: {snapshot['trade_date']} 不在指定日期区间")
+                    continue
             if has_review(snapshot):
                 summary['skipped'] += 1
                 print(f'[跳过] {filename.name}: 已有复盘内容')
@@ -179,4 +210,12 @@ async def reviews(base_dirs,
 if __name__ == '__main__':
     base_dirs = 'records/reviews/export'
     limit = 10
-    result = asyncio.run(reviews(base_dirs, concurrency=2, limit=limit))
+    # 可直接在此设置日期，也可通过命令行覆盖；None 表示不限制。
+    begin_date = None
+    end_date = None
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--begin-date', default=begin_date, help='起始交易日期，YYYY-MM-DD，包含当天')
+    parser.add_argument('--end-date', default=end_date, help='结束交易日期，YYYY-MM-DD，包含当天')
+    args = parser.parse_args()
+    result = asyncio.run(reviews(base_dirs, concurrency=2, limit=limit,
+                                begin_date=args.begin_date, end_date=args.end_date))
