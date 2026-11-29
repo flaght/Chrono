@@ -1,5 +1,12 @@
-import json,pdb
+import json
+import pdb
+from datetime import date, datetime, time
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+SETTLEMENT_VERSION = "open_t1_t4_log_v1"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
 def _load_predict(base_dirs, pattern):
@@ -40,6 +47,13 @@ def load_live_predict(base_dirs):
     原始对象列表，保留嵌套字段；无预测文件的日期自动跳过，空目录返回 []。
     """
     return _load_predict(base_dirs, "????-??-??/predict/*.json")
+
+
+
+def settlement(snapshot):
+    pdb.set_trace()
+    print('-->')
+
 
 
 if __name__ == '__main__':
