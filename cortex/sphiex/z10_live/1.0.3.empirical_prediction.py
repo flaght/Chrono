@@ -83,6 +83,7 @@ async def generate_with_semaphore(agent_instance,
                 params=params_dict,
                 response_schema=schema_cls)
             output = result.model_dump()
+            pdb.set_trace()
             output['name'] = agent_instance.name
             output['trade_time'] = trade_time
             return {"output": output, "status": 0, "input": params_dict}
@@ -171,7 +172,7 @@ async def create_predict_agent():
     llm_name = 'glm_4001'  #'deepseek_4001'  ## 指定大模型 包括地址 参数 都存储在对应字典
     vector_name = 'embedding_10002'  ##  指定嵌入模型  包括地址 参数 都存储在对应字典
     persona_name = 'quant_fusion_trader_10002'
-    thoughts_name = 'fusion_trader_user_100001'
+    thoughts_name = 'fusion_trader_user_100004'
     agent_name = "reflection1"
     agent_title = "交易预测者"
     vector_provider = 'fassis'
@@ -190,7 +191,7 @@ async def run(begin_date, end_date, period, lookback):
     async def run_task(tasks):
         batch_results = await asyncio.gather(*tasks)
         for result in batch_results:
-            save_prediction_snapshot(trade_date=result['output']['trade_time'],
+            file_path = save_prediction_snapshot(trade_date=result['output']['trade_time'],
                                      ticker=ticker,
                                      name=name,
                                      holding_period=holding_period,
@@ -198,6 +199,7 @@ async def run(begin_date, end_date, period, lookback):
                                      prediction_output=result['output'],
                                      forward_return=None,
                                      save_path=save_path)
+            print(file_path)
 
     ticker = "000852"
     name = '中证1000指数 (000852.SH / IM)'
@@ -318,8 +320,8 @@ if __name__ == '__main__':
     end_date = begin_date
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                          BizDayConventions.Preceding)
-    pdb.set_trace()
-    # dates = [datetime(2026, 11, 23, 0, 0)]
+    
+    dates = [datetime(2026, 11, 23, 0, 0)]
     for date in dates:
         print(date)
         begin_date = advanceDateByCalendar(
