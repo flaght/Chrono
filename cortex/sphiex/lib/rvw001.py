@@ -1,5 +1,5 @@
 """训练归因与导出预测复盘共用的 Reviewer 流程。"""
-import json
+import json,pdb
 
 from lib.text001 import validate_text_reflection, UNAVAILABLE
 
@@ -116,7 +116,7 @@ async def create_train_agent():
     llm_name = 'glm_4001'#'deepseek_4001'  ## 指定大模型 包括地址 参数 都存储在对应字典
     #llm_name = 'ollama_1001'
     vector_name = 'embedding_10002'  ##  指定嵌入模型  包括地址 参数 都存储在对应字典
-    persona_name = 'quant_fusion_trader_10001'
+    persona_name = 'quant_fusion_reviewer_10002'
     thoughts_name = 'fusion_reviewer_user_100001'
     agent_name = "reflection1"
     agent_title = "交易反思者"

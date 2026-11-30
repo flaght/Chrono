@@ -170,10 +170,10 @@ def load_data(begin_date, end_date, lookback, period):
 async def create_predict_agent():
     llm_name = 'glm_4001'  #'deepseek_4001'  ## 指定大模型 包括地址 参数 都存储在对应字典
     vector_name = 'embedding_10002'  ##  指定嵌入模型  包括地址 参数 都存储在对应字典
-    persona_name = 'quant_fusion_trader_10001'
+    persona_name = 'quant_fusion_trader_10002'
     thoughts_name = 'fusion_trader_user_100001'
     agent_name = "reflection1"
-    agent_title = "交易反思者"
+    agent_title = "交易预测者"
     vector_provider = 'fassis'
     agent, thoughts1 = await create_agent(llm_name=llm_name,
                                           vector_name=vector_name,
@@ -318,6 +318,8 @@ if __name__ == '__main__':
     end_date = begin_date
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                          BizDayConventions.Preceding)
+    pdb.set_trace()
+    # dates = [datetime(2026, 11, 23, 0, 0)]
     for date in dates:
         print(date)
         begin_date = advanceDateByCalendar(
