@@ -22,7 +22,7 @@ REGIME_FEATURES = [
     "rv_75",
 
     # 价格位置
-    "position_box",
+    "position_box_60",
 
     # 期现、风格和基本面
     "basis_percentile_252",
@@ -33,14 +33,14 @@ REGIME_FEATURES = [
 PREDICT_FEATURES = [
     # Smart Money
     "main_flow_ratio",
-    "main_flow_acceleration",
+    "main_flow_acceleration_5d",
     
     "oi_change_3d",
     # Sentiment Shock
     "price_ret_5d",
     "price_acc_5d",
     "basis_diff_3d",
-    "basis_div_strength",
+    "basis_div_strength_3d",
 
     # Mean Reversion
     "breadth_div_intensity_pos",
@@ -50,7 +50,7 @@ PREDICT_FEATURES = [
     # Trend Momentum
     "momentum_vol_adj_20",
     "gap_continuation",
-    "style_momentum_slope",
+    "style_momentum_slope_5",
 ]
 
 TEXT_FEATURES = [

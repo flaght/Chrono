@@ -70,6 +70,7 @@ def build_export_params(snapshot):
         regime_str=context['regime_features_table'],
         predictive_str=context['predictive_signals_table'], textual_str=textual,
         trader_output_dict=prediction, fwd_ret=value,
+        feature_context=context.get("feature_context"),
         post_t_summary=(
             f"持有期声明：{snapshot['holding_period']}；导出记录的已结算对数收益：{value!r}。"
             '本次未提供持有期价格路径、特征变化和事后事件。'

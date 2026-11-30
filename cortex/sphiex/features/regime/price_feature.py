@@ -168,11 +168,11 @@ class PriceFeature(object):
         """2. 价格箱体位置"""
         high_60 = base_data['high'].rolling(window=60).max()
         low_60 = base_data['low'].rolling(window=60).min()
-        position_box = (base_data['close'] - low_60) / (high_60 - low_60 +
+        position_box_60 = (base_data['close'] - low_60) / (high_60 - low_60 +
                                                         1e-9)
-        return pd.concat([high_60, low_60, position_box],
+        return pd.concat([high_60, low_60, position_box_60],
                          axis=1,
-                         keys=['high_60', 'low_60', 'position_box'])
+                         keys=['high_60', 'low_60', 'position_box_60'])
 
     def _create_volatility_atr(self, base_data):
         """3. ATR波动率分位"""

@@ -147,6 +147,7 @@ async def train(method, period, lookback=3, is_refresh=False):
             textual_str=textual_str,
             trader_output_dict=snapshot_dict[date]
             ['trader_prediction'],  # 上一步从 Trader 获得的 output dict
+            feature_context=snapshot_dict[date].get("input_context", {}).get("feature_context"),
             fwd_ret=fwd_ret_val  # 真实结算收益率
         )
         params["json_structure"] = json_structure

@@ -1,4 +1,5 @@
 import pandas as pd
+from lib.fes002 import build_feature_context as _build_feature_context
 from lib.text001 import resolve_text_status, text_instruction
 
 class PromptDataBuilder:
@@ -6,6 +7,11 @@ class PromptDataBuilder:
     负责将时序 DataFrame (pdata, rdata, tdata, memories)
     转化为结构化 Prompt 所需的标准 Markdown/Text 格式
     """
+
+    @staticmethod
+    def build_feature_context(pdata, rdata):
+        """Build compact definitions from the columns actually supplied."""
+        return _build_feature_context(rdata.columns, pdata.columns)
 
     @staticmethod
     def _format_dataframe(df: pd.DataFrame) -> pd.DataFrame:

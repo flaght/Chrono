@@ -158,12 +158,12 @@ class SentimentShock(object):
         spot_ret_3 = merged['close'].pct_change(3)
 
         # 连续背离强度：现货下跌但基差走阔(收窄贴水)时为正值，现货上涨但基差走弱时为负值
-        basis_div_strength = (-spot_ret_3) * basis_diff_3
+        basis_div_strength_3 = (-spot_ret_3) * basis_diff_3
 
         return pd.concat(
-            [basis_pct, basis_diff_3, basis_div_strength],
+            [basis_pct, basis_diff_3, basis_div_strength_3],
             axis=1,
-            keys=['basis_pct', 'basis_diff_3d', 'basis_div_strength'])
+            keys=['basis_pct', 'basis_diff_3d', 'basis_div_strength_3d'])
 
     def start(self, begin_date, end_date):
         spot_df = self.fetch_spot_daily(begin_date, end_date, self.code)
