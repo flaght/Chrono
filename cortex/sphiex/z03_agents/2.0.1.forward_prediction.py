@@ -117,6 +117,9 @@ async def predict(method, period, lookback=3, is_refresh=False):
     async def run_task(tasks):
         batch_results = await asyncio.gather(*tasks)
         for result in batch_results:
+            if result.get('status') != 0:
+                print("⚠️ [未保存输出] 请求或Schema校验失败，请查看上方错误；该条不写入快照。")
+                continue
             save_prediction_snapshot(trade_date=result['output']['trade_time'],
                                      ticker=ticker,
                                      name=name,

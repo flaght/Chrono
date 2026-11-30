@@ -14,15 +14,8 @@ from lib.pdb001 import PromptDataBuilder
 from lib.fes002 import ensure_feature_definitions
 from lib.amr001 import MARLMemoryCoordinator
 
-# 中文类型映射字典，增强可读性
-FEATURE_TYPE_MAP = {
-    "domestic_macro": "国内宏观",
-    "domestic_policy": "国内政策",
-    "global_liquidity": "全球流动性",
-    "external_shock": "外部冲击",
-    "industry_trend": "行业趋势",
-    "market_sentiment": "市场情绪"
-}
+# 统一文本类别中文标签，避免入口自行维护旧枚举。
+from lib.macro import TEXTUAL_FEATURE_LABELS as FEATURE_TYPE_MAP
 
 
 def format_textual_events_timeline(events_data,
@@ -193,6 +186,9 @@ async def run(begin_date, end_date, period, lookback):
     async def run_task(tasks):
         batch_results = await asyncio.gather(*tasks)
         for result in batch_results:
+            if result.get('status') != 0:
+                print("⚠️ [未保存输出] 请求或Schema校验失败，请查看上方错误；该条不写入快照。")
+                continue
             file_path = save_prediction_snapshot(trade_date=result['output']['trade_time'],
                                      ticker=ticker,
                                      name=name,

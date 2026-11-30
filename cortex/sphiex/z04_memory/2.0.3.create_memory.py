@@ -10,15 +10,8 @@ load_dotenv()
 from kdutils.macro import base_path
 from lib.amr001 import MARLMemoryCoordinator
 
-# 中文类型映射字典，增强可读性
-FEATURE_TYPE_MAP = {
-    "domestic_macro": "国内宏观",
-    "domestic_policy": "国内政策",
-    "global_liquidity": "全球流动性",
-    "external_shock": "外部冲击",
-    "industry_trend": "行业趋势",
-    "market_sentiment": "市场情绪"
-}
+# 统一文本类别中文标签，避免入口自行维护旧枚举。
+from lib.macro import TEXTUAL_FEATURE_LABELS as FEATURE_TYPE_MAP
 
 
 def format_textual_events_timeline(events_data,

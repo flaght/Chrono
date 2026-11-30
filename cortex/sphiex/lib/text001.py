@@ -20,7 +20,7 @@ def text_instruction(status):
     if status == UNAVAILABLE:
         return ('文本通道状态：UNAVAILABLE。数据不可用，不代表没有事件。'
                 '不得虚构新闻、政策或事件，不得将历史事件视为当前事实。'
-                '反思不得生成 TEXTUAL/TEXT 证据，key_event_ids 必须为空；'
+                '反思不得在 evidence_units 中生成 TEXTUAL/TEXT 证据；'
                 '结论和失效条件不得补充事件原因。')
     if status == NO_EVENTS:
         return '文本通道状态：AVAILABLE_NO_EVENTS。数据覆盖正常，未发现符合筛选条件的重要事件，不代表没有风险。'

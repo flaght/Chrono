@@ -1,5 +1,9 @@
 from pydantic import BaseModel, Field, model_validator
 from typing import Literal, Optional, List
+from lib.macro import (TEXT_FEATURES, TextualExtractionCategory,
+                       require_textual_category)
+
+_TEXTUAL_CATEGORY_NAMES = ", ".join(TEXT_FEATURES)
 
 
 class NewsEvent(BaseModel):
@@ -37,9 +41,11 @@ class TextualFeature(BaseModel):
         description="格式为TF-YYYYMMDD-三位序号",
     )
 
-    feature_type: Literal["domestic_policy", "domestic_macro",
-                          "global_liquidity", "external_shock",
-                          "systemic_risk", "other"]
+    feature_type: TextualExtractionCategory = Field(
+        ...,
+        description=(f"稳定类别：{_TEXTUAL_CATEGORY_NAMES}；other仅为上游未归类兜底，"
+                     "不进入交易输入过滤或TEXTUAL方向归因/评分。"),
+    )
 
     affected_scope: Literal["broad_market", "style", "major_industry",
                             "local_or_narrow"]
@@ -73,7 +79,8 @@ class PredictLogicItem(BaseModel):
     feature: str = Field(
         ...,
         description=
-        "引用的特征变量名：若为 PREDICT/REGIME 填写具体因子名（如 main_flow_ratio, total_market_turnover）；若为 TEXTUAL 必须从 6 大稳定类别中选择一个：['domestic_macro', 'domestic_policy', 'global_liquidity', 'external_shock', 'industry_trend', 'market_sentiment']",
+        (f"引用的特征变量名：PREDICT/REGIME填写具体因子名；TEXTUAL必须填写稳定类别之一："
+         f"{_TEXTUAL_CATEGORY_NAMES}。TF-ID可保留在observation和used_features，不能填入此字段。"),
     )
     feature_layer: Literal["PREDICT", "REGIME", "TEXTUAL"] = Field(
         ...,
@@ -87,6 +94,13 @@ class PredictLogicItem(BaseModel):
         ...,
         description="基于观察提出指定持有期内的条件性判断，说明支持、反对及未知证据，不将假设或相关性写成已确认事实或因果。",
     )
+
+
+    @model_validator(mode="after")
+    def validate_textual_feature(self):
+        if self.feature_layer == "TEXTUAL":
+            require_textual_category(self.feature, field_name="predict_logic.feature")
+        return self
 
 
 # ----------------------------------------------------------------------
@@ -190,8 +204,8 @@ class EvidenceUnit(BaseModel):
         min_items=1,
         description="该证据所依赖的一个或多个稳定特征变量名。"
         "若 feature_layer 为 PREDICT/REGIME，填写具体因子名（如 ['basis_pct'] 或 ['main_flow_ratio']）；"
-        "若 feature_layer 为 TEXTUAL，必须且只能从 6 大稳定文本类别中选择："
-        "['domestic_macro', 'domestic_policy', 'global_liquidity', 'external_shock', 'industry_trend', 'market_sentiment']",
+        f"若feature_layer为TEXTUAL，每项必须是稳定类别：{_TEXTUAL_CATEGORY_NAMES}；"
+        "TF-ID可在interpretation中引用，不能填入feature_refs。",
     )
     feature_layer: Literal["PREDICT", "REGIME", "TEXTUAL"] = Field(
         ...,
@@ -207,6 +221,14 @@ class EvidenceUnit(BaseModel):
             description=
             "证据角色定位：DIRECTIONAL(核心方向证据), CONFIRMATION(确认证据), BACKGROUND(环境背景), AUXILIARY(次要辅助)",
         )
+
+
+    @model_validator(mode="after")
+    def validate_textual_feature_refs(self):
+        if self.feature_layer == "TEXTUAL":
+            for feature in self.feature_refs:
+                require_textual_category(feature, field_name="evidence_units.feature_refs")
+        return self
 
 
 class DecisionRule(BaseModel):

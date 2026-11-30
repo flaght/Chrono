@@ -9,6 +9,7 @@ load_dotenv()
 
 from kdutils.macro import base_path
 from lib.fes001 import FeatureScorer
+from lib.macro import TextualCategoryError
 
 
 def load_results(method, period):
@@ -28,12 +29,18 @@ async def run(method, period):
                                             method=method,
                                             period=period)
     evaluator = FeatureScorer(min_samples=2, min_win_rate=0.50, min_contribution=0.0)
+    rejected_textual_records = []
     for k, v in snapshot_dict.items():
-        # v['forward_return'] = random.uniform(-1, 1)
-        # v["status"] = "SETTLED"
-        evaluator.process_record(record_data=v)
-        
+        try:
+            evaluator.process_record(record_data=v)
+        except TextualCategoryError as exc:
+            # 整条记录不计分，原记录不改写；其他合法记录继续处理。
+            rejected_textual_records.append({"record_key": str(k), "reason": str(exc)})
+            print(f"⚠️ [文本类别拒绝评分] {k}: {exc}")
+
     res = evaluator.evaluate_generate()
+    res["rejected_textual_records"] = rejected_textual_records
+    print(f"文本类别不合法、未计分的记录数：{len(rejected_textual_records)}")
   
     print("📊 【三模态统一特征统计全景报告】:")
     print("-" * 90)
@@ -48,6 +55,7 @@ async def run(method, period):
     print(f"2. REGIME (市场环境特征):\n   - active: {res['REGIME']['active']}\n   - insufficient: {res['REGIME']['insufficient_evidence']}")
     print(f"3. TEXTUAL (稳定文本类别):\n   - active: {res['TEXTUAL']['active']}\n   - insufficient: {res['TEXTUAL']['insufficient_evidence']}")
     print("=" * 90)
+    return res
 
 
 if __name__ == '__main__':

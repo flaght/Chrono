@@ -1,22 +1,7 @@
 import pdb
 
-TEXTUAL_FEATURE_TYPES = {
-    "domestic_macro",
-    "domestic_policy",
-    "global_liquidity",
-    "external_shock",
-    "industry_trend",
-    "market_sentiment",
-}
-
-TEXTUAL_FEATURE_LABELS = {
-    "domestic_macro": "国内宏观",
-    "domestic_policy": "国内政策",
-    "global_liquidity": "全球流动性",
-    "external_shock": "外部冲击",
-    "industry_trend": "行业趋势",
-    "market_sentiment": "市场情绪",
-}
+from lib.macro import (TEXTUAL_FEATURE_TYPES, TEXTUAL_FEATURE_LABELS,
+                       require_textual_category)
 
 # 模态层级标准归一化映射 (容错 PREDICT / PREDICTIVE)
 LAYER_NORM_MAP = {
@@ -58,9 +43,10 @@ class FeatureScorer:
         layer = LAYER_NORM_MAP.get(raw_layer, "PREDICT")
         feat = str(item.get("feature", "")).strip()
 
-        # 文本特征合法性校验 (若属于文本层但未落入6大类，打印提示)
-        if layer == "TEXTUAL" and feat not in TEXTUAL_FEATURE_TYPES:
-            print(f"⚠️ [提示] 文本特征 '{feat}' 建议归类到 6 大稳定文本枚举之一。")
+        # 在任何账本写入前拒绝非法类别；不推断TF-ID含义，不静默删引用后重分摊。
+        if layer == "TEXTUAL":
+            feat = require_textual_category(
+                item.get("feature"), field_name="predict_logic.feature")
 
         return layer, feat
 

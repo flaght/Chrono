@@ -127,7 +127,7 @@ async def create_train_agent():
     #llm_name = 'ollama_1001'
     vector_name = 'embedding_10002'  ##  指定嵌入模型  包括地址 参数 都存储在对应字典
     persona_name = 'quant_fusion_reviewer_10002'
-    thoughts_name = 'fusion_reviewer_user_100001'
+    thoughts_name = 'fusion_reviewer_user_100002'
     agent_name = "reflection1"
     agent_title = "交易反思者"
     vector_provider = 'fassis'
