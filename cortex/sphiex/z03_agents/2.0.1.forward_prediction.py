@@ -13,6 +13,7 @@ from features.text.mode import TraderPredictionResult
 from lib.inkits.utils import build_dynamic_schema, get_fewshot_template2
 from lib.agt001 import create_agent
 from lib.pdb001 import PromptDataBuilder
+from lib.fes002 import ensure_feature_definitions
 from kdutils.macro import base_path
 
 
@@ -33,9 +34,10 @@ def save_prediction_snapshot(trade_date, ticker, name, holding_period,
         "created_at": datetime.now().isoformat(),
         # 原始输入数据快照 (Point-in-Time 冻结)
         "input_context": {
-            "regime_features_table": input_data_dict.get("regime_str"),
-            "predictive_signals_table": input_data_dict.get("predictive_str"),
-            "textual_events_timeline": input_data_dict.get("textual_str"),
+            "regime_features_table": input_data_dict.get("regime_features_time_series"),
+            "predictive_signals_table": input_data_dict.get("predictive_signals_time_series"),
+            "textual_events_timeline": input_data_dict.get("textual_events_data"),
+            "feature_context": input_data_dict.get("feature_context"),
         },
         # Trader 预测结果
         "trader_prediction": prediction_output,
@@ -163,6 +165,7 @@ async def predict(method, period, lookback=3, is_refresh=False):
         predictive_str = PromptDataBuilder.build_predictive_signals(pdata)
         regime_str = PromptDataBuilder.build_regime_features(rdata)
         textual_str = PromptDataBuilder.build_textual_events(tdata)
+        feature_context = PromptDataBuilder.build_feature_context(pdata, rdata)
         memories_str = PromptDataBuilder.build_retrieved_memories([])
 
         json_structure = get_fewshot_template2(TraderPredictionResult)
@@ -175,15 +178,13 @@ async def predict(method, period, lookback=3, is_refresh=False):
             "predictive_signals_time_series": predictive_str,
             "textual_events_data": textual_str,
             "retrieved_memories_block": memories_str,
+            "feature_definitions": feature_context["text"],
+            "feature_context": feature_context,
             "json_structure": json_structure
         }
         thought = predict_thoughts[predict_thoughts_name]
         thougths_cot = thought["cot"]
-        prompt = f"""
-            {thougths_cot}
-            \n\n输出格式必须为:\n
-            {{json_structure}}
-            """
+        prompt = ensure_feature_definitions(thougths_cot)  # v6 already contains this block and schema once.
         tasks.append(
             generate_with_semaphore(trade_time=end_date,
                                     agent_instance=predict_agent,

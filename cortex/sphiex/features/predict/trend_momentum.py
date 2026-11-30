@@ -117,11 +117,11 @@ class TrendMomentum(object):
 
         style_spread_5 = target_ret - hs300_ret
         style_spread_ma5 = style_spread_5.rolling(window=5).mean()
-        style_momentum_slope = style_spread_5 - style_spread_ma5
+        style_momentum_slope5 = style_spread_5 - style_spread_ma5
 
-        return pd.concat([style_spread_5, style_momentum_slope],
+        return pd.concat([style_spread_5, style_momentum_slope5],
                          axis=1,
-                         keys=['style_spread_5', 'style_momentum_slope'])
+                         keys=['style_spread_5', 'style_momentum_slope_5'])
 
     def start(self, begin_date, end_date):
         market_data = self.load_data(begin_date=begin_date, end_date=end_date)

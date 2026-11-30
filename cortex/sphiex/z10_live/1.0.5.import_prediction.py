@@ -154,6 +154,7 @@ if __name__ == '__main__':
         '-1b').strftime('%Y-%m-%d')
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                          BizDayConventions.Preceding)
+    pdb.set_trace()
     run(dates=dates)
 
     

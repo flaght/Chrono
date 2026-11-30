@@ -110,6 +110,7 @@ if __name__ == '__main__':
     for snapshot in train_snapshots + live_snapshots:
         trade_date = snapshot['trade_date']
         ticker = snapshot['ticker']
+        print(trade_date, ticker)
         file_path = Path(save_path) / f"{trade_date}_{ticker}.json"
         with open(file_path, "w", encoding="utf-8") as f:
             json.dump(snapshot, f, ensure_ascii=False, indent=2) 

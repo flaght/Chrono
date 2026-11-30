@@ -128,13 +128,13 @@ class SmartMoney(object):
         main_flow_5d = main_flow_ratio.rolling(5, min_periods=2).sum()
 
         # 二阶导（加速度）：5日动量的一阶差分
-        main_flow_acc = main_flow_5d.diff(3)
+        main_flow_acc_5d = main_flow_5d.diff(3)
 
-        return pd.concat([main_flow_ratio, main_flow_5d, main_flow_acc],
+        return pd.concat([main_flow_ratio, main_flow_5d, main_flow_acc_5d],
                          axis=1,
                          keys=[
                              'main_flow_ratio', 'main_flow_5d_cum',
-                             'main_flow_acceleration'
+                             'main_flow_acceleration_5d'
                          ])
 
     def _create_smart_position_change(self, fut_data):

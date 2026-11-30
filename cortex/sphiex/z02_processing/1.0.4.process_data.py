@@ -8,6 +8,7 @@ load_dotenv()
 from kdutils.macro import base_path
 from kdutils.ttimes import get_dates, get_ranges
 from lib.svx001 import scale_factors
+from lib.fes002 import PREDICT_TRANSFORM
 from lib.macro import REGIME_FEATURES, PREDICT_FEATURES, TEXT_FEATURES
 
 
@@ -67,8 +68,8 @@ def process_predict_data(method):
     for f in factor_names:
         scale_factors(
             factor_data=predict_data,
-            method='roll_zscore',
-            win=5,  # 放在环境变量里，原始数据扩展
+            method=PREDICT_TRANSFORM['method'],
+            win=PREDICT_TRANSFORM['window_rows'],
             factor_name=f)
         predict_data[f] = predict_data['transformed']
         predict_data.drop(['transformed'], axis=1, inplace=True)

@@ -45,12 +45,13 @@ run_lingua() {
 # ==============================================================================
 
 echo "================ 开始执行流水线 ================"
-run_uv python z10_live/1.0.7.generate_reviews.py
+#run_uv python z10_live/1.0.7.generate_reviews.py --begin-date 2026-11-23 --end-date 2026-11-23
+#run_lingua python z10_live/1.0.6.export_reviews.py 
 
 #run_lingua python z10_live/1.0.1.create_features.py --method basic 
 #run_uv python z10_live/1.0.1.create_features.py --method aggregation 
 #run_lingua python z10_live/1.0.2.process_data.py
-#run_uv python z10_live/1.0.3.empirical_prediction.py
+run_uv python z10_live/1.0.3.empirical_prediction.py
 #run_lingua python z10_live/1.0.5.import_prediction.py
 #run_lingua python z10_live/test.py
 

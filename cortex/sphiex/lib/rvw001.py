@@ -1,5 +1,7 @@
 """训练归因与导出预测复盘共用的 Reviewer 流程。"""
 import json,pdb
+from lib.fes002 import (resolve_reviewer_feature_context,
+                               ensure_feature_definitions)
 
 from lib.text001 import validate_text_reflection, UNAVAILABLE
 
@@ -14,7 +16,8 @@ def build_reviewer_params(
         textual_str: str,
         trader_output_dict: dict,
         fwd_ret: float,
-        post_t_summary: str = "T+1至T+2持有期内按既定行情结算完成，无额外重大数据修正。") -> dict:
+        post_t_summary: str = "T+1至T+2持有期内按既定行情结算完成，无额外重大数据修正。",
+        feature_context=None) -> dict:
     """
     根据 Trader 预测和真实结算收益，自动计算冻结标签并生成 Reviewer params
     """
@@ -45,7 +48,12 @@ def build_reviewer_params(
     else:
         confidence_assessment = "JUSTIFIED"
 
+    context, provenance = resolve_reviewer_feature_context(
+        regime_str, predictive_str, feature_context)
     return {
+        "feature_definitions": context["text"],
+        "feature_definitions_provenance": provenance,
+        "feature_context": context,
         "case_id":
         f"CASE-{ticker.split()[0]}-{trade_date}",
         "ticker":
@@ -92,7 +100,9 @@ async def generate_with_semaphore(agent_instance,
         print(f"[{agent_instance.name}] 获取到并发许可，开始极速发散推演...")
         try:
             result = await agent_instance.agenerate_message(
-                human_message=human_message,
+                human_message=(ensure_feature_definitions(
+                    human_message, include_provenance=True)
+                    if "feature_definitions" in params_dict else human_message),
                 params=params_dict,
                 response_schema=schema_cls)
             output = result.model_dump()

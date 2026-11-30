@@ -1,6 +1,7 @@
 
 import pandas as pd
 import numpy as np
+from lib.fes002 import PREDICT_TRANSFORM
 
 def scale_factors(factor_data, method, win, factor_name):
     x = factor_data[factor_name]
@@ -11,9 +12,11 @@ def scale_factors(factor_data, method, win, factor_name):
                 (x - rmin) / (rmax - rmin).clip(lower=1e-8) - 1
     elif method == 'roll_zscore':
         mu = x.rolling(win).mean()
-        sg = x.rolling(win).std()
+        sg = x.rolling(win).std(ddof=PREDICT_TRANSFORM['std_ddof'])
         factor_data['transformed'] = (
-            (x - mu) / sg.clip(lower=1e-8)).clip(-3, 3) / 3
+            (x - mu) / sg.clip(lower=PREDICT_TRANSFORM['std_floor'])).clip(
+                PREDICT_TRANSFORM['clip_z_min'], PREDICT_TRANSFORM['clip_z_max']
+            ) / PREDICT_TRANSFORM['scale_divisor']
 
     elif method == 'roll_quantile':
         q25 = x.rolling(win).quantile(0.25)
