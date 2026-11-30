@@ -2,6 +2,14 @@ import pandas as pd
 from lib.fes002 import build_feature_context as _build_feature_context
 from lib.text001 import resolve_text_status, text_instruction
 
+
+# 仅精确匹配已约定的绝对金额字段；沿用其现有的“亿”显示规则。
+# 分位数、比值、变化率、成交数量及未知字段均不在此处推断单位。
+_DISPLAY_SCALES = {
+    'total_market_turnover': (1e8, '亿'),
+}
+
+
 class PromptDataBuilder:
     """
     负责将时序 DataFrame (pdata, rdata, tdata, memories)
@@ -15,7 +23,7 @@ class PromptDataBuilder:
 
     @staticmethod
     def _format_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-        """通用清洗：格式化 trade_date 日期并精简浮点数"""
+        """规范日期；浮点数默认保留原尺度，仅明确映射的字段换算单位。"""
         res = df.copy()
         
         # 1. 规范 trade_date：去掉 00:00:00，仅保留 YYYY-MM-DD
@@ -27,9 +35,11 @@ class PromptDataBuilder:
             
         # 2. 格式化浮点数列
         for col in res.select_dtypes(include=['float', 'float64']).columns:
-            # 针对大额成交量转换为亿元显示
-            if 'turnover' in col.lower() or 'volume' in col.lower() or res[col].abs().max() > 1e8:
-                res[col] = res[col].apply(lambda x: f"{x/1e8:.2f}亿" if pd.notnull(x) else "NaN")
+            # 不根据字段名子串或数值大小猜测金额，避免损坏分位数等因子。
+            if col in _DISPLAY_SCALES:
+                divisor, suffix = _DISPLAY_SCALES[col]
+                res[col] = res[col].apply(
+                    lambda x: f"{x/divisor:.2f}{suffix}" if pd.notnull(x) else "NaN")
             else:
                 res[col] = res[col].apply(lambda x: f"{x:.4f}" if pd.notnull(x) else "NaN")
                 
