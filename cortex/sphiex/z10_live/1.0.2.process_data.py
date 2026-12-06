@@ -23,17 +23,16 @@ def process_predict_data(begin_date, end_date):
     base_dir = os.path.join(base_path, "live", "temp", end_date, "basic")
     predict_data = pd.read_feather(
         os.path.join(base_dir, "predict_data.feather"))
-    
+
     factor_names = [
         f for f in predict_data.columns
         if f not in ['trade_date', 'code', 'nxt1_ret_1h']
     ]
     for f in factor_names:
-        scale_factors(
-            factor_data=predict_data,
-            method=PREDICT_TRANSFORM['method'],
-            win=PREDICT_TRANSFORM['window_rows'],
-            factor_name=f)
+        scale_factors(factor_data=predict_data,
+                      method=PREDICT_TRANSFORM['method'],
+                      win=PREDICT_TRANSFORM['window_rows'],
+                      factor_name=f)
         predict_data[f] = predict_data['transformed']
         predict_data.drop(['transformed'], axis=1, inplace=True)
     predict_data = predict_data[(predict_data['trade_date'] >= begin_date)
@@ -66,13 +65,14 @@ def process_textuals(begin_date, end_date, premarket=True):
 
 if __name__ == '__main__':
     from ultron.tradingday import *
-    begin_date = advanceDateByCalendar('china.sse', datetime.now(pytz.timezone('Asia/Shanghai')),
-                                       '-1b').strftime('%Y-%m-%d')
+    begin_date = advanceDateByCalendar(
+        'china.sse', datetime.now(pytz.timezone('Asia/Shanghai')),
+        '-1b').strftime('%Y-%m-%d')
     end_date = begin_date
 
     dates = makeSchedule(begin_date, end_date, '1b', 'china.sse',
                          BizDayConventions.Preceding)
-    pdb.set_trace()
+    
     for date in dates:
         print(date)
         begin_date = end_date = date.strftime('%Y-%m-%d')
@@ -86,7 +86,6 @@ if __name__ == '__main__':
         output_dir = os.path.join(base_path, "live", "temp", end_date,
                                   "normal")
         os.makedirs(output_dir, exist_ok=True)
-        pdb.set_trace()
         regime_data.to_feather(os.path.join(output_dir, "regime_data.feather"))
         predict_data.to_feather(
             os.path.join(output_dir, "predict_data.feather"))

@@ -64,7 +64,7 @@ async def create_event_feature(begin_date, end_date):
     ## 加载事件
     from features.text.agent_feature import AgentFeature
     reduce_dirs = os.path.join(base_path, "data", "event", "reduce")
-
+    
     file_path = Path(reduce_dirs)
     res = []
     for feat_file in file_path.rglob('*.feather'):
@@ -128,6 +128,7 @@ if __name__ == '__main__':
                              BizDayConventions.Preceding)
     for date in dates:
         begin_date = end_date = date.strftime('%Y-%m-%d')
+        
         print(begin_date, end_date)
         if args.method == 'aggregation':
             create_aggregation_feature(begin_date=begin_date,
