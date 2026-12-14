@@ -1,0 +1,1 @@
+"""C01 可运行示例（``python -m demo.run_ema_trend``）。"""

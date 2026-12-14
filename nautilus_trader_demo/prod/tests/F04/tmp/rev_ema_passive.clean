@@ -1,0 +1,307 @@
+[R01] version=REV-ema-passive product=IH roles=main range=2026-11-26 09:30:00..2026-11-26 15:00:00 log_level=INFO
+[R01] sources=bar venue=CCFX
+[R01] exec_algorithm=none trade_size=1 twap=240.0/60.0s reprice=60.0s/3次/1tick/50tick
+[LOAD] bar IH2612.CCFX 240
+[LOAD] days=1 contracts=1 bars=240 expected=240 ok=True bar=0.011s universe=0.006s factors=0.200s data_total=0.011s
+2026-12-14T07:51:08.810397072Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.810412892Z [INFO] R01-001.BacktestEngine:  NAUTILUS TRADER - Automated Algorithmic Trading Platform
+2026-12-14T07:51:08.810413252Z [INFO] R01-001.BacktestEngine:  by Nautech Systems Pty Ltd.
+2026-12-14T07:51:08.810413442Z [INFO] R01-001.BacktestEngine:  Copyright (C) 2015-2026. All rights reserved.
+2026-12-14T07:51:08.810413632Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.810414022Z [INFO] R01-001.BacktestEngine: 
+2026-12-14T07:51:08.810414192Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣴⣶⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+2026-12-14T07:51:08.810414502Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣾⣿⣿⣿⠀⢸⣿⣿⣿⣿⣶⣶⣤⣀⠀⠀⠀⠀⠀
+2026-12-14T07:51:08.810414882Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⢀⣴⡇⢀⣾⣿⣿⣿⣿⣿⠀⣾⣿⣿⣿⣿⣿⣿⣿⠿⠓⠀⠀⠀⠀
+2026-12-14T07:51:08.810415062Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⣰⣿⣿⡀⢸⣿⣿⣿⣿⣿⣿⠀⣿⣿⣿⣿⣿⣿⠟⠁⣠⣄⠀⠀⠀⠀
+2026-12-14T07:51:08.810415242Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⢠⣿⣿⣿⣇⠀⢿⣿⣿⣿⣿⣿⠀⢻⣿⣿⣿⡿⢃⣠⣾⣿⣿⣧⡀⠀⠀
+2026-12-14T07:51:08.810415412Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠠⣾⣿⣿⣿⣿⣿⣧⠈⠋⢀⣴⣧⠀⣿⡏⢠⡀⢸⣿⣿⣿⣿⣿⣿⣿⡇⠀
+2026-12-14T07:51:08.810415562Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⣀⠙⢿⣿⣿⣿⣿⣿⠇⢠⣿⣿⣿⡄⠹⠃⠼⠃⠈⠉⠛⠛⠛⠛⠛⠻⠇⠀
+2026-12-14T07:51:08.810415742Z [INFO] R01-001.BacktestEngine: ⠀⠀⢸⡟⢠⣤⠉⠛⠿⢿⣿⠀⢸⣿⡿⠋⣠⣤⣄⠀⣾⣿⣿⣶⣶⣶⣦⡄⠀⠀⠀
+2026-12-14T07:51:08.810416032Z [INFO] R01-001.BacktestEngine: ⠀⠀⠸⠀⣾⠏⣸⣷⠂⣠⣤⠀⠘⢁⣴⣾⣿⣿⣿⡆⠘⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀
+2026-12-14T07:51:08.810416232Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠛⠀⣿⡟⠀⢻⣿⡄⠸⣿⣿⣿⣿⣿⣿⣿⡀⠘⣿⣿⣿⣿⠟⠀⠀⠀⠀
+2026-12-14T07:51:08.810416512Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⣿⠇⠀⠀⢻⡿⠀⠈⠻⣿⣿⣿⣿⣿⡇⠀⢹⣿⠿⠋⠀⠀⠀⠀⠀
+2026-12-14T07:51:08.810416772Z [INFO] R01-001.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠋⠀⠀⠀⡘⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀
+2026-12-14T07:51:08.810417042Z [INFO] R01-001.BacktestEngine: 
+2026-12-14T07:51:08.810417192Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.810417372Z [INFO] R01-001.BacktestEngine:  SYSTEM SPECIFICATION
+2026-12-14T07:51:08.810417562Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.810418362Z [INFO] R01-001.BacktestEngine: CPU architecture: AMD EPYC 7742 64-Core Processor
+2026-12-14T07:51:08.810419382Z [INFO] R01-001.BacktestEngine: CPU(s): 256 @ 1499 MHz
+2026-12-14T07:51:08.810420032Z [INFO] R01-001.BacktestEngine: OS: kernel-4.15.0-213-generic Linux (Ubuntu 22.04)
+2026-12-14T07:51:08.811171543Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811174383Z [INFO] R01-001.BacktestEngine:  MEMORY USAGE
+2026-12-14T07:51:08.811174703Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811182193Z [INFO] R01-001.BacktestEngine: RAM-Total: 1007.78 GiB
+2026-12-14T07:51:08.811183013Z [INFO] R01-001.BacktestEngine: RAM-Used: 194.53 GiB (19.30%)
+2026-12-14T07:51:08.811183753Z [INFO] R01-001.BacktestEngine: RAM-Avail: 813.25 GiB (80.70%)
+2026-12-14T07:51:08.811184543Z [INFO] R01-001.BacktestEngine: Swap: disabled
+2026-12-14T07:51:08.811185533Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811185993Z [INFO] R01-001.BacktestEngine:  IDENTIFIERS
+2026-12-14T07:51:08.811186303Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811187913Z [INFO] R01-001.BacktestEngine: trader_id: R01-001
+2026-12-14T07:51:08.811188243Z [INFO] R01-001.BacktestEngine: machine_id: d6a77e1c8e01
+2026-12-14T07:51:08.811190793Z [INFO] R01-001.BacktestEngine: instance_id: b24de899-490d-4364-8b65-341f765b9e98
+2026-12-14T07:51:08.811191403Z [INFO] R01-001.BacktestEngine: PID: 133976
+2026-12-14T07:51:08.811191753Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811191973Z [INFO] R01-001.BacktestEngine:  VERSIONING
+2026-12-14T07:51:08.811192163Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811209353Z [INFO] R01-001.BacktestEngine: nautilus_trader: 1.231.0
+2026-12-14T07:51:08.811215703Z [INFO] R01-001.BacktestEngine: python: 3.12.13
+2026-12-14T07:51:08.811218953Z [INFO] R01-001.BacktestEngine: numpy: 2.5.5
+2026-12-14T07:51:08.811222473Z [INFO] R01-001.BacktestEngine: pandas: 3.1.2
+2026-12-14T07:51:08.811225123Z [INFO] R01-001.BacktestEngine: msgspec: 0.23.0
+2026-12-14T07:51:08.811227583Z [INFO] R01-001.BacktestEngine: pyarrow: 26.0.1
+2026-12-14T07:51:08.811229503Z [INFO] R01-001.BacktestEngine: pytz: 2026.6
+2026-12-14T07:51:08.811232473Z [INFO] R01-001.BacktestEngine: uvloop: 0.22.1
+2026-12-14T07:51:08.811232813Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.811291453Z [INFO] R01-001.BacktestEngine: Building system kernel
+2026-12-14T07:51:08.811322863Z [INFO] R01-001.MessageBus: config.database=None
+2026-12-14T07:51:08.811324483Z [INFO] R01-001.MessageBus: config.encoding='json'
+2026-12-14T07:51:08.811326283Z [INFO] R01-001.MessageBus: config.timestamps_as_iso8601=False
+2026-12-14T07:51:08.811327083Z [INFO] R01-001.MessageBus: config.buffer_interval_ms=None
+2026-12-14T07:51:08.811328263Z [INFO] R01-001.MessageBus: config.autotrim_mins=None
+2026-12-14T07:51:08.811329923Z [INFO] R01-001.MessageBus: config.use_trader_prefix=True
+2026-12-14T07:51:08.811330653Z [INFO] R01-001.MessageBus: config.use_trader_id=True
+2026-12-14T07:51:08.811331573Z [INFO] R01-001.MessageBus: config.use_instance_id=False
+2026-12-14T07:51:08.811332743Z [INFO] R01-001.MessageBus: config.streams_prefix='stream'
+2026-12-14T07:51:08.811333583Z [INFO] R01-001.MessageBus: config.types_filter=None
+2026-12-14T07:51:08.811412773Z [INFO] R01-001.Cache: READY
+2026-12-14T07:51:08.811811033Z [INFO] R01-001.DataEngine: READY
+2026-12-14T07:51:08.811902073Z [INFO] R01-001.RiskEngine: READY
+2026-12-14T07:51:08.811961703Z [INFO] R01-001.RiskEngine: TradingState is ACTIVE
+2026-12-14T07:51:08.812161203Z [INFO] R01-001.Throttler-ORDER_SUBMIT_THROTTLER: READY
+2026-12-14T07:51:08.812188723Z [INFO] R01-001.RiskEngine: Set MAX_ORDER_SUBMIT_RATE: 100/00:00:01
+2026-12-14T07:51:08.812207153Z [INFO] R01-001.Throttler-ORDER_MODIFY_THROTTLER: READY
+2026-12-14T07:51:08.812214223Z [INFO] R01-001.RiskEngine: Set MAX_ORDER_MODIFY_RATE: 100/00:00:01
+2026-12-14T07:51:08.812268713Z [INFO] R01-001.ExecEngine: READY
+2026-12-14T07:51:08.812311153Z [INFO] R01-001.ExecEngine: config.snapshot_orders=False
+2026-12-14T07:51:08.812314493Z [INFO] R01-001.ExecEngine: config.snapshot_positions=False
+2026-12-14T07:51:08.812315604Z [INFO] R01-001.ExecEngine: config.snapshot_positions_interval_secs=None
+2026-12-14T07:51:08.812316484Z [INFO] R01-001.ExecEngine: config.allow_overfills=False
+2026-12-14T07:51:08.812361713Z [INFO] R01-001.Cache: Cached 0 general objects from database
+2026-12-14T07:51:08.812381064Z [INFO] R01-001.Cache: Cached 0 currencies from database
+2026-12-14T07:51:08.812384224Z [INFO] R01-001.Cache: Cached 0 instruments from database
+2026-12-14T07:51:08.812394493Z [INFO] R01-001.Cache: Cached 0 accounts from database
+2026-12-14T07:51:08.812399284Z [INFO] R01-001.Cache: Cached 0 orders from database
+2026-12-14T07:51:08.812402564Z [INFO] R01-001.Cache: Cached 0 order lists from database
+2026-12-14T07:51:08.812404893Z [INFO] R01-001.Cache: Cached 0 positions from database
+2026-12-14T07:51:08.812417104Z [INFO] R01-001.Cache: Checking data integrity
+2026-12-14T07:51:08.812432424Z [INFO] R01-001.Cache: Integrity check passed in 12μs
+2026-12-14T07:51:08.812448564Z [INFO] R01-001.ExecEngine: Loaded cache in 0ms
+2026-12-14T07:51:08.812483853Z [INFO] R01-001.OrderEmulator: READY
+2026-12-14T07:51:08.812533873Z [INFO] R01-001.R01-001: READY
+2026-12-14T07:51:08.812569624Z [INFO] R01-001.BacktestEngine: Initialized in 51ms
+2026-12-14T07:51:08.812712654Z [INFO] R01-001.SimulatedExchange(CCFX): OmsType=NETTING
+2026-12-14T07:51:08.812763794Z [INFO] R01-001.ExecClient-CCFX: READY
+2026-12-14T07:51:08.812792994Z [INFO] R01-001.SimulatedExchange(CCFX): Registered ExecutionClient-CCFX
+2026-12-14T07:51:08.812799894Z [INFO] R01-001.ExecEngine: Registered ExecutionClient-CCFX
+2026-12-14T07:51:08.812836854Z [INFO] R01-001.DataClient-CCFX: READY
+2026-12-14T07:51:08.812855414Z [INFO] R01-001.DataEngine: Registered CCFX
+2026-12-14T07:51:08.812860964Z [INFO] R01-001.BacktestEngine: Added SimulatedExchange(id=CCFX, oms_type=NETTING, account_type=MARGIN)
+[REF] roles@2026-11-26: main=IH2612 second=IH2703 far=IH2706 recent=IH2612
+[REF] contracts=IH2612
+[REF] IH2612.CCFX multiplier=300 tick=0.2 expiry_ns=1797552000000000000
+[REF] adjustment asof=2026-11-26 product=IH symbol=IH2612 pcr=1.008812 cum=1.538744
+[VENUE] bar_execution=True trade_execution=False liquidity_consumption=True
+2026-12-14T07:51:08.813051354Z [INFO] R01-001.SimulatedExchange(CCFX): Added instrument IH2612.CCFX and created matching engine
+2026-12-14T07:51:08.813056094Z [INFO] R01-001.BacktestEngine: Added IH2612.CCFX Instrument
+2026-12-14T07:51:08.813105624Z [INFO] R01-001.EMA: READY
+2026-12-14T07:51:08.813155434Z [INFO] R01-001.ExecEngine: Registered OMS.UNSPECIFIED for Strategy EMA-000
+2026-12-14T07:51:08.813161134Z [INFO] R01-001.R01-001: Registered Strategy EMA-000
+2026-12-14T07:51:08.813224484Z [INFO] R01-001.BacktestEngine: Added 240 IH2612.CCFX-1-MINUTE-LAST-EXTERNAL CtpBar elements
+/workspace/worker/pj/Chrono/nautilus_trader_demo/prod/tests/F04/run_backtest.py:101: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  engine.run(start=config.start_ts, end=config.end_ts)
+2026-12-14T07:51:08.813783514Z [INFO] R01-001.Portfolio: Updated AccountState(account_id=CCFX-001, account_type=MARGIN, base_currency=CNY, is_reported=True, balances=[AccountBalance(total=5_000_000.00 CNY, locked=0.00 CNY, free=5_000_000.00 CNY)], margins=[], event_id=159660ad-f81a-4a1a-b412-5ac797554e3f)
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: STARTING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.DataClient-CCFX: Connecting...
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.DataClient-CCFX: Connected
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.DataClient-CCFX: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.DataEngine: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.RiskEngine: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.ExecClient-CCFX: Connecting...
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.ExecClient-CCFX: Connected
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.ExecClient-CCFX: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.ExecEngine: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.DataEngine: Connecting all clients...
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.ExecEngine: Connecting all clients...
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.OrderEmulator: No emulated orders to reactivate
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.OrderEmulator: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.Portfolio: Initialized 0 open orders
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.Portfolio: Initialized 0 open positions
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: self.config.oms_type=None
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: self.config.external_order_claims=None
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: self.config.manage_gtd_expiry=False
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: Set ClientOrderIdGenerator client_order_id count to 0
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: Set ClientOrderIdGenerator order_list_id count to 0
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: Registered Indicator ExponentialMovingAverage(12) for IH2612.CCFX-1-MINUTE-LAST-EXTERNAL bars
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: Registered Indicator ExponentialMovingAverage(26) for IH2612.CCFX-1-MINUTE-LAST-EXTERNAL bars
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: [CMD]--> SubscribeBars(bar_type=IH2612.CCFX-1-MINUTE-LAST-EXTERNAL, client_id=None, venue=CCFX)
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: [B1] 虚拟户 EMA-000 账户 CCFX-001 type=MARGIN total=5000000.00 CNY free=5000000 locked=0.00 CNY reserved=0 available=5000000
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: [S0] subscribe bars=1 tick_instruments=0
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: [EMA] start IH2612.CCFX fast=12 slow=26 qty=1
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.EMA: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.R01-001: RUNNING
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine:  MEMORY USAGE
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: RAM-Total: 1007.78 GiB
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: RAM-Used: 194.53 GiB (19.30%)
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: RAM-Avail: 813.25 GiB (80.70%)
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Swap: disabled
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine:  SimulatedVenue CCFX
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: MarginAccount(id=CCFX-001, type=MARGIN, base=CNY)
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Balances starting:
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: 5_000_000.00 CNY
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine:  BACKTEST RUN
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Run config ID:  None
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Run ID:         d2bd569c-c39e-4bc3-8037-eb848f43e596
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Run started:    2026-12-14T07:51:08.813657000Z
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Backtest start: 2026-11-26T01:30:00.000000000Z
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Batch start:    2026-11-26T01:30:00.000000000Z
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: Batch end:      2026-11-26T07:00:00.000000000Z
+2026-11-26T01:30:00.000000000Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-11-26T01:31:00.000000000Z [INFO] R01-001.EMA: [S0] bar IH2612.CCFX-1-MINUTE-LAST-EXTERNAL close=2720.4 ts_event=1795656660000000000
+2026-11-26T01:32:00.000000000Z [INFO] R01-001.EMA: [S0] bar IH2612.CCFX-1-MINUTE-LAST-EXTERNAL close=2721.0 ts_event=1795656720000000000
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2718.12 slow=2718.66 close=2719.4 target=-1
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:0 = -1
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [F2] SHORT 占用 持仓=0 + 开仓在途=0 + 本次=1 = 1 / 上限 65
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [B7] 估算 开仓=保证金+费用 需求=111607.66 (margin=111582 fee=25.66) 统一币种=CNY
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [B2] 预留前 free=5000000 reserved=0 available=5000000 需求=111607.66
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [F4] 当日发送 1/100 （平仓预留 0）
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [B2] 预留后 free=5000000 reserved=111607.66 available=4888392.34
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: <--[EVT] OrderInitialized(instrument_id=IH2612.CCFX, client_order_id=O-20261126-015600-001-000-1, side=SELL, type=LIMIT, quantity=1, time_in_force=DAY, post_only=False, reduce_only=False, quote_quantity=False, options={'price': '3719.4', 'display_qty': None, 'expire_time_ns': 0}, emulation_trigger=NO_TRIGGER, trigger_instrument_id=None, contingency_type=NO_CONTINGENCY, order_list_id=None, linked_order_ids=None, parent_order_id=None, exec_algorithm_id=None, exec_algorithm_params=None, exec_spawn_id=None, tags=None)
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EmaCrossStrategy: [CMD]--> [Risk] SubmitOrder(order=LimitOrder(SELL 1 IH2612.CCFX LIMIT @ 3_719.4 DAY, status=INITIALIZED, client_order_id=O-20261126-015600-001-000-1, venue_order_id=None, position_id=None, tags=None), position_id=None)
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: <--[EVT] OrderSubmitted(instrument_id=IH2612.CCFX, client_order_id=O-20261126-015600-001-000-1, account_id=CCFX-001, ts_event=1795658160000000000)
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.Portfolio: IH2612.CCFX margin_init=111_582.00 CNY
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.Portfolio: Updated AccountState(account_id=CCFX-001, account_type=MARGIN, base_currency=CNY, is_reported=False, balances=[AccountBalance(total=5_000_000.00 CNY, locked=111_582.00 CNY, free=4_888_418.00 CNY)], margins=[MarginBalance(initial=111_582.00 CNY, maintenance=0.00 CNY, instrument_id=IH2612.CCFX)], event_id=c2dfad5d-812d-4abd-b8a1-18ad8bbd5cf7)
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: <--[EVT] OrderAccepted(instrument_id=IH2612.CCFX, client_order_id=O-20261126-015600-001-000-1, venue_order_id=CCFX-1-001, account_id=CCFX-001, ts_event=1795658160000000000)
+2026-11-26T01:56:00.000000000Z [INFO] R01-001.EMA: [B4] 受理推进 O-20261126-015600-001-000-1：保证金 111582 转原生 locked，本单预留 = fee 25.66
+2026-11-26T02:00:00.000000000Z [INFO] R01-001.EMA: [EMA] cross LONG fast=2719.06 slow=2719.03 close=2719.8 target=1
+2026-11-26T02:00:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = 1；[E2] 调整 = target:1 - position:0 - working:-1 = 2
+2026-11-26T02:00:00.000000000Z [INFO] R01-001.EMA: [E3] 在途 -1 未清零，本轮等待（不追加）
+2026-11-26T02:55:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2729.81 slow=2730.02 close=2727.2 target=-1
+2026-11-26T02:55:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:-1 = 0
+2026-11-26T03:10:00.000000000Z [INFO] R01-001.EMA: [EMA] cross LONG fast=2729.57 slow=2729.56 close=2730.0 target=1
+2026-11-26T03:10:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = 1；[E2] 调整 = target:1 - position:0 - working:-1 = 2
+2026-11-26T03:10:00.000000000Z [INFO] R01-001.EMA: [E3] 在途 -1 未清零，本轮等待（不追加）
+2026-11-26T03:11:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2729.42 slow=2729.49 close=2728.6 target=-1
+2026-11-26T03:11:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:-1 = 0
+2026-11-26T05:21:00.000000000Z [INFO] R01-001.EMA: [EMA] cross LONG fast=2724.75 slow=2724.73 close=2726.4 target=1
+2026-11-26T05:21:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = 1；[E2] 调整 = target:1 - position:0 - working:-1 = 2
+2026-11-26T05:21:00.000000000Z [INFO] R01-001.EMA: [E3] 在途 -1 未清零，本轮等待（不追加）
+2026-11-26T05:22:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2724.64 slow=2724.68 close=2724.0 target=-1
+2026-11-26T05:22:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:-1 = 0
+2026-11-26T06:07:00.000000000Z [INFO] R01-001.EMA: [EMA] cross LONG fast=2719.82 slow=2719.70 close=2722.6 target=1
+2026-11-26T06:07:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = 1；[E2] 调整 = target:1 - position:0 - working:-1 = 2
+2026-11-26T06:07:00.000000000Z [INFO] R01-001.EMA: [E3] 在途 -1 未清零，本轮等待（不追加）
+2026-11-26T06:13:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2719.60 slow=2719.71 close=2717.4 target=-1
+2026-11-26T06:13:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:-1 = 0
+2026-11-26T06:30:00.000000000Z [INFO] R01-001.EMA: [EMA] cross LONG fast=2718.70 slow=2718.63 close=2720.6 target=1
+2026-11-26T06:30:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = 1；[E2] 调整 = target:1 - position:0 - working:-1 = 2
+2026-11-26T06:30:00.000000000Z [INFO] R01-001.EMA: [E3] 在途 -1 未清零，本轮等待（不追加）
+2026-11-26T06:40:00.000000000Z [INFO] R01-001.EMA: [EMA] cross SHORT fast=2718.94 slow=2718.98 close=2717.6 target=-1
+2026-11-26T06:40:00.000000000Z [INFO] R01-001.EMA: [E1] 目标 IH2612.CCFX = -1；[E2] 调整 = target:-1 - position:0 - working:-1 = 0
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.EMA: [EXEC] decisions=0 submitted=1 fills=0 terminal=0 denied=0 orders=1
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.EMA: [S0] stop bars={'IH2612.CCFX-1-MINUTE-LAST-EXTERNAL': 240} quotes={} trades={}
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.EMA: [EMA] stop crosses=11 signal=-1 target=-1 positions=0
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.EMA: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.R01-001: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.DataClient-CCFX: Disconnecting...
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.DataClient-CCFX: Disconnected
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.DataClient-CCFX: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.DataEngine: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.RiskEngine: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.ExecClient-CCFX: Disconnecting...
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.ExecClient-CCFX: Disconnected
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.ExecClient-CCFX: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.ExecEngine: STOPPED
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.OrderEmulator: Canceled Timer(name=INSTRUMENT-EXPIRATION:CCFX:1797552000000000000)
+2026-11-26T07:00:00.000000000Z [INFO] R01-001.OrderEmulator: STOPPED
+2026-12-14T07:51:08.828275113Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828278213Z [INFO] R01-001.BacktestEngine:  BACKTEST POST-RUN
+2026-12-14T07:51:08.828278873Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828279783Z [INFO] R01-001.BacktestEngine: Run config ID:  None
+2026-12-14T07:51:08.828281273Z [INFO] R01-001.BacktestEngine: Run ID:         d2bd569c-c39e-4bc3-8037-eb848f43e596
+2026-12-14T07:51:08.828287653Z [INFO] R01-001.BacktestEngine: Run started:    2026-12-14T07:51:08.813657000Z
+2026-12-14T07:51:08.828288833Z [INFO] R01-001.BacktestEngine: Run finished:   2026-12-14T07:51:08.828242000Z
+2026-12-14T07:51:08.828305533Z [INFO] R01-001.BacktestEngine: Elapsed time:   0 days 00:00:00.014585
+2026-12-14T07:51:08.828308083Z [INFO] R01-001.BacktestEngine: Backtest start: 2026-11-26T01:30:00.000000000Z
+2026-12-14T07:51:08.828309263Z [INFO] R01-001.BacktestEngine: Backtest end:   2026-11-26T07:00:00.000000000Z
+2026-12-14T07:51:08.828314703Z [INFO] R01-001.BacktestEngine: Backtest range: 0 days 05:30:00
+2026-12-14T07:51:08.828316563Z [INFO] R01-001.BacktestEngine: Iterations: 240
+2026-12-14T07:51:08.828318993Z [INFO] R01-001.BacktestEngine: Total events: 2
+2026-12-14T07:51:08.828323723Z [INFO] R01-001.BacktestEngine: Total orders: 1
+2026-12-14T07:51:08.828329833Z [INFO] R01-001.BacktestEngine: Total positions: 0
+2026-12-14T07:51:08.828335753Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828337613Z [INFO] R01-001.BacktestEngine:  SimulatedVenue CCFX
+2026-12-14T07:51:08.828338343Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828340963Z [INFO] R01-001.BacktestEngine: MarginAccount(id=CCFX-001, type=MARGIN, base=CNY)
+2026-12-14T07:51:08.828341823Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828342583Z [INFO] R01-001.BacktestEngine: Balances starting:
+2026-12-14T07:51:08.828348763Z [INFO] R01-001.BacktestEngine: 5_000_000.00 CNY
+2026-12-14T07:51:08.828349683Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828350813Z [INFO] R01-001.BacktestEngine: Balances ending:
+2026-12-14T07:51:08.828354143Z [INFO] R01-001.BacktestEngine: 5_000_000.00 CNY
+2026-12-14T07:51:08.828354813Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828355363Z [INFO] R01-001.BacktestEngine: Commissions:
+2026-12-14T07:51:08.828357513Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828358153Z [INFO] R01-001.BacktestEngine: Unrealized PnLs (included in totals):
+2026-12-14T07:51:08.828365483Z [INFO] R01-001.BacktestEngine: None
+2026-12-14T07:51:08.828373873Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828374953Z [INFO] R01-001.BacktestEngine:  PORTFOLIO PERFORMANCE
+2026-12-14T07:51:08.828375313Z [INFO] R01-001.BacktestEngine: =================================================================
+2026-12-14T07:51:08.828718453Z [INFO] R01-001.BacktestEngine:  PnL Statistics (CNY)
+2026-12-14T07:51:08.828723873Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828835033Z [INFO] R01-001.BacktestEngine: PnL (total):                    0.0
+2026-12-14T07:51:08.828842163Z [INFO] R01-001.BacktestEngine: PnL% (total):                   0.0
+2026-12-14T07:51:08.828842723Z [INFO] R01-001.BacktestEngine: Max Winner:                     nan
+2026-12-14T07:51:08.828843193Z [INFO] R01-001.BacktestEngine: Avg Winner:                     nan
+2026-12-14T07:51:08.828843433Z [INFO] R01-001.BacktestEngine: Min Winner:                     nan
+2026-12-14T07:51:08.828843683Z [INFO] R01-001.BacktestEngine: Min Loser:                      nan
+2026-12-14T07:51:08.828843923Z [INFO] R01-001.BacktestEngine: Avg Loser:                      nan
+2026-12-14T07:51:08.828844163Z [INFO] R01-001.BacktestEngine: Max Loser:                      nan
+2026-12-14T07:51:08.828844403Z [INFO] R01-001.BacktestEngine: Expectancy:                     nan
+2026-12-14T07:51:08.828844643Z [INFO] R01-001.BacktestEngine: Win Rate:                       nan
+2026-12-14T07:51:08.828845373Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828846003Z [INFO] R01-001.BacktestEngine:  Returns Statistics
+2026-12-14T07:51:08.828846373Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828905473Z [INFO] R01-001.BacktestEngine: Returns Volatility (252 days):  nan
+2026-12-14T07:51:08.828909603Z [INFO] R01-001.BacktestEngine: Average (Return):               nan
+2026-12-14T07:51:08.828910023Z [INFO] R01-001.BacktestEngine: Average Loss (Return):          nan
+2026-12-14T07:51:08.828910523Z [INFO] R01-001.BacktestEngine: Average Win (Return):           nan
+2026-12-14T07:51:08.828911033Z [INFO] R01-001.BacktestEngine: Sharpe Ratio (252 days):        nan
+2026-12-14T07:51:08.828911403Z [INFO] R01-001.BacktestEngine: Sortino Ratio (252 days):       nan
+2026-12-14T07:51:08.828911783Z [INFO] R01-001.BacktestEngine: Profit Factor:                  nan
+2026-12-14T07:51:08.828912153Z [INFO] R01-001.BacktestEngine: Risk Return Ratio:              nan
+2026-12-14T07:51:08.828912923Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828913823Z [INFO] R01-001.BacktestEngine:  General Statistics
+2026-12-14T07:51:08.828914283Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.828933383Z [INFO] R01-001.BacktestEngine: -----------------------------------------------------------------
+2026-12-14T07:51:08.829062983Z [INFO] R01-001.DataClient-CCFX: DISPOSED
+2026-12-14T07:51:08.829072733Z [INFO] R01-001.DataEngine: DISPOSED
+2026-12-14T07:51:08.829081913Z [INFO] R01-001.RiskEngine: DISPOSED
+2026-12-14T07:51:08.829093853Z [INFO] R01-001.ExecClient-CCFX: DISPOSED
+2026-12-14T07:51:08.829101743Z [INFO] R01-001.ExecEngine: DISPOSED
+2026-12-14T07:51:08.829122333Z [INFO] R01-001.OrderEmulator: DISPOSED
+2026-12-14T07:51:08.829137583Z [INFO] R01-001.R01-001: Cleared actors
+2026-12-14T07:51:08.829147023Z [INFO] R01-001.EMA: DISPOSED
+2026-12-14T07:51:08.829156163Z [INFO] R01-001.R01-001: Cleared trading strategies
+2026-12-14T07:51:08.829158483Z [INFO] R01-001.R01-001: Cleared execution algorithms
+2026-12-14T07:51:08.829163563Z [INFO] R01-001.R01-001: DISPOSED
+2026-12-14T07:51:08.829177153Z [INFO] R01-001.Cache: Reset
+2026-12-14T07:51:08.829189633Z [INFO] R01-001.MessageBus: Closed message bus
+[TEARSHEET] disabled: config.tearsheet=false
+[DATA] bars=240 bar_types=1 quotes=0 trades=0 settlements=0
+[DATA] bar_type=IH2612.CCFX-1-MINUTE-LAST-EXTERNAL n=240
+[DATA] factor_symbol=IH2612 cum=1.538744
+[ACCOUNT] id=CCFX-001 type=MARGIN base=CNY balances={Currency(code='CNY', precision=2, iso4217=156, name='Chinese yuan', currency_type=FIAT): AccountBalance(total=5_000_000.00 CNY, locked=111_582.00 CNY, free=4_888_418.00 CNY)}
+[S1] positions=0 orders=1 fills=0
+[ENGINE] accounts=1 orders=1 positions=0 positions_open=0 strategy_orders=1
+[S0] observed bars={'IH2612.CCFX-1-MINUTE-LAST-EXTERNAL': 240} quotes={} trades={}
+[S0] account_config=CCFX-001 config=REV-ema-passive
+[PERF] stage=ema reference=0.104479 factor=0.200496 universe=0.006211 bar=0.010711 tick=- daily=- settlement=- data_total=0.010715 engine_setup=0.052150 run=0.015670 report=0.000003 tearsheet=- total=0.401978
