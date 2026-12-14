@@ -1,0 +1,9 @@
+{
+  "source_trade_date": "2026-12-08",
+  "available_ns": 1796716800000000000,
+  "rows": [
+    {"instrument_id": "RB2701.SHFE", "volume": 10000, "open_interest": 100000},
+    {"instrument_id": "RB2705.SHFE", "volume": 40000, "open_interest": 210000},
+    {"instrument_id": "RB2710.SHFE", "volume": 150000, "open_interest": 400000}
+  ]
+}

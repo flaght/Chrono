@@ -1,0 +1,51 @@
+{
+  "version": "F03-pair-e10",
+  "trader_id": "F03-PAIR",
+  "log_level": "INFO",
+  "start": "20250102",
+  "end": "20261202",
+  "universe": {
+    "products": [
+      "IM"
+    ],
+    "roles": [
+      "main",
+      "second"
+    ]
+  },
+  "reference": {
+    "basic_path": "/workspace/data/temp_bomber1/ctp/role/fut_basic.feather",
+    "structure_path": "/workspace/data/temp_bomber1/ctp/role/fut_contract.feather",
+    "adjustment_path": "/workspace/data/temp_bomber1/ctp/role/fut_adjustment_factors.feather"
+  },
+  "data": {
+    "bar": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/kline/fut",
+      "bar_spec": "1-MINUTE-LAST"
+    },
+    "settlement": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/daily/fut"
+    }
+  },
+  "account": {
+    "account_id": "CCFX-001",
+    "starting_balance": "5000000 CNY"
+  },
+  "strategy": {
+    "group": "pair",
+    "entry_z": 1.5,
+    "exit_z": 0.5,
+    "lookback": 240,
+    "quantity": 2,
+    "decide_every": 10,
+    "anchor": "global",
+    "fill_offset_ticks": 2,
+    "max_order_quantity": 20,
+    "max_position_quantity": 40,
+    "max_daily_sends": 120,
+    "close_reserve": 2,
+    "settle_time": "15:05",
+    "class": "strategies.pair.pair_strategy.PairSpreadStrategy"
+  },
+  "tearsheet": false
+}

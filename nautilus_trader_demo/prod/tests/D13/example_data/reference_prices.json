@@ -1,0 +1,17 @@
+[
+  {
+    "instrument_id": "RB2701.SHFE",
+    "price": "3450",
+    "available_ns": 1796720400000000000
+  },
+  {
+    "instrument_id": "RB2705.SHFE",
+    "price": "3500",
+    "available_ns": 1796720400000000000
+  },
+  {
+    "instrument_id": "RB2710.SHFE",
+    "price": "3550",
+    "available_ns": 1796720400000000000
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "version": "R01-S01-bar-2y",
+  "trader_id": "R01-001",
+  "log_level": "INFO",
+  "start": "2025-01-02 00:00:00",
+  "end": "2026-12-01 23:59:59",
+  "universe": {
+    "product": "IH",
+    "selection": "main"
+  },
+  "reference": {
+    "basic_path": "/workspace/data/temp_bomber1/ctp/role/fut_basic.feather",
+    "structure_path": "/workspace/data/temp_bomber1/ctp/role/fut_contract.feather",
+    "adjustment_path": "/workspace/data/temp_bomber1/ctp/role/fut_adjustment_factors.feather"
+  },
+  "data": {
+    "bar": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/kline/fut",
+      "bar_spec": "1-MINUTE-LAST"
+    }
+  },
+  "account": {
+    "account_id": "CCFX-001",
+    "starting_balance": "5000000 CNY"
+  }
+}

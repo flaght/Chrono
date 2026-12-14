@@ -1,0 +1,38 @@
+{
+  "version": "R01-S6-bar-tick-ema",
+  "trader_id": "R01-001",
+  "log_level": "INFO",
+  "start": "2026-11-26 09:30:00",
+  "end": "2026-11-26 15:00:00",
+  "universe": {
+    "product": "IH",
+    "selection": "main"
+  },
+  "reference": {
+    "basic_path": "/workspace/data/temp_bomber1/ctp/role/fut_basic.feather",
+    "structure_path": "/workspace/data/temp_bomber1/ctp/role/fut_contract.feather",
+    "adjustment_path": "/workspace/data/temp_bomber1/ctp/role/fut_adjustment_factors.feather"
+  },
+  "data": {
+    "bar": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/kline/fut",
+      "bar_spec": "1-MINUTE-LAST"
+    },
+    "tick": {
+      "path": "/workspace/data/temp_bomber1/ctp/tick/fut"
+    }
+  },
+  "account": {
+    "account_id": "CCFX-001",
+    "starting_balance": "5000000 CNY"
+  },
+  "strategy": {
+    "kind": "ema",
+    "fast_period": 12,
+    "slow_period": 26,
+    "trade_size": "1",
+    "view": true,
+    "max_daily_sends": 100,
+    "close_reserve": 0
+  }
+}

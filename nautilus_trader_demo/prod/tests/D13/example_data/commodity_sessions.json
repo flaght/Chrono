@@ -1,0 +1,20 @@
+[
+  {
+    "trade_date": "2026-12-07",
+    "previous_trade_date": "2026-12-04",
+    "previous_close_ns": 1796367600000000000,
+    "effective_ns": 1796604900000000000
+  },
+  {
+    "trade_date": "2026-12-08",
+    "previous_trade_date": "2026-12-07",
+    "previous_close_ns": 1796626800000000000,
+    "effective_ns": 1796691300000000000
+  },
+  {
+    "trade_date": "2026-12-09",
+    "previous_trade_date": "2026-12-08",
+    "previous_close_ns": 1796713200000000000,
+    "effective_ns": 1796777700000000000
+  }
+]

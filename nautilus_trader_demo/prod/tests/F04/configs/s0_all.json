@@ -1,0 +1,34 @@
+{
+  "version": "R01-S0-all",
+  "trader_id": "R01-001",
+  "log_level": "INFO",
+  "start": "2025-01-02 00:00:00",
+  "end": "2025-01-10 23:59:59",
+  "universe": {
+    "products": [
+      "IM"
+    ],
+    "roles": [
+      "all"
+    ]
+  },
+  "reference": {
+    "basic_path": "/workspace/data/temp_bomber1/ctp/role/fut_basic.feather",
+    "structure_path": "/workspace/data/temp_bomber1/ctp/role/fut_contract.feather",
+    "adjustment_path": "/workspace/data/temp_bomber1/ctp/role/fut_adjustment_factors.feather"
+  },
+  "data": {
+    "bar": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/kline/fut",
+      "bar_spec": "1-MINUTE-LAST"
+    }
+  },
+  "account": {
+    "account_id": "CCFX-001",
+    "starting_balance": "5000000 CNY"
+  },
+  "tearsheet": false,
+  "strategy": {
+    "class": "kchs.strategy.SleeveStrategy"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": "F04-S1-bollinger",
+  "trader_id": "F04-001",
+  "log_level": "INFO",
+  "start": "2026-11-26 09:30:00",
+  "end": "2026-11-26 15:00:00",
+  "tearsheet": false,
+  "universe": {
+    "products": [
+      "IH"
+    ],
+    "roles": [
+      "main"
+    ]
+  },
+  "reference": {
+    "basic_path": "/workspace/data/temp_bomber1/ctp/role/fut_basic.feather",
+    "structure_path": "/workspace/data/temp_bomber1/ctp/role/fut_contract.feather",
+    "adjustment_path": "/workspace/data/temp_bomber1/ctp/role/fut_adjustment_factors.feather"
+  },
+  "data": {
+    "bar": {
+      "path": "/workspace/data/temp_bomber1/dx1/data/kline/fut",
+      "bar_spec": "1-MINUTE-LAST"
+    }
+  },
+  "account": {
+    "account_id": "CCFX-001",
+    "starting_balance": "5000000 CNY"
+  },
+  "strategy": {
+    "period": 20,
+    "num_std": 2.0,
+    "trade_size": "1",
+    "max_daily_sends": 100,
+    "close_reserve": 0,
+    "class": "strategies.bollinger.BollingerStrategy"
+  }
+}
